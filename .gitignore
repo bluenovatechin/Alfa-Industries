@@ -1,2 +1,5 @@
 ﻿node_modules/
 dist/
+
+# Client source files, kept on this computer only
+new data/

@@ -4,12 +4,16 @@ import { AlfaHardwareAPI } from './alfaData';
 // site needs on top of it (descriptions, cleaned copy, helpers) lives here.
 
 export const COMPANY = {
-  name: 'Alfa Industries',
+  name: 'Alfa Hardware Industries',
   brand: 'HART',
   certification: 'ISO 9001:2008',
+  // Certificate shown on the Quality page. Put the file in public/assets/images and set its path
+  // here, e.g. 'assets/images/iso-certificate.jpg'. While empty, a marked blank space is shown.
+  certificateImage: '',
   phone: '0091 2827 253904',
   phoneHref: 'tel:+912827253904',
   email: 'info@alfahardware.com',
+  salesEmail: 'sales@alfahardware.com',
   website: 'www.alfahardware.com',
   whatsapp: '919879252904',
   // Links with an empty url are hidden until one is added
@@ -17,11 +21,17 @@ export const COMPANY = {
     { id: 'instagram', label: 'Instagram', handle: '@_alfa_hardware_industries', url: 'https://www.instagram.com/_alfa_hardware_industries/' },
     { id: 'facebook', label: 'Facebook', handle: 'HART by Alfa Hardware Industries', url: 'https://www.facebook.com/hart.alfahardware/' }
   ],
+  // Office and plant addresses as printed in the HART lever catalogue
   addressLines: [
     'Survey No. 257, Plot No. 1-A,',
-    'Opp. Supreme Polymers, B/h. Maruti Petrol Pump,',
-    'Shapar (Veraval) 360024, Dist. Rajkot, Gujarat, India'
+    'Inside Captain Gate, Shapar-Veraval,',
+    'Rajkot 360024, Gujarat, India'
   ],
+  plantLines: [
+    'Between Ribda-Kolithad Road, Daliya,',
+    'Rajkot 360070, Gujarat, India'
+  ],
+  plantMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ribda+Kolithad+Road+Daliya+Rajkot+Gujarat+360070',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shapar+Veraval+Rajkot+Gujarat+360024',
   contacts: [
     { name: 'Mr. Haresh Patel', phone: '098792 52904', tel: '+919879252904' },
@@ -37,63 +47,63 @@ export const CATEGORY_META = {
     seoTitle: 'Stainless Steel Glass Spider Fittings & Routels',
     description: 'Point-fixed spiders, routels, fin and splice plates for structural glass facades and curtain walls.',
     aka: ['glass spider fitting', 'spider clamp', 'point fixed glazing system', 'curtain wall spider', 'structural glazing spider', 'glass facade spider', '1 way / 2 way / 3 way / 4 way spider', 'fin type spider', 'point type spider', 'articulated routel', 'countersunk routel bolt', 'fin plate', 'splice plate'],
-    uses: 'Structural glass facades, curtain walls, glass walls, skylights, atriums, showroom fronts and point-fixed glazing.'
+    uses: 'Glass facades, in exterior and interior applications.'
   },
   'canopy-fittings': {
     short: 'Canopy Fittings',
     seoTitle: 'Glass Canopy Fittings & Wall Brackets',
     description: 'Wall brackets and rod or cable connectors for suspended glass canopies over entrances.',
     aka: ['glass canopy hardware', 'canopy bracket', 'canopy wall bracket', 'tie rod connector', 'canopy rod fitting', 'cable canopy fitting', 'suspended glass canopy', 'entrance canopy fittings'],
-    uses: 'Suspended glass canopies over building entrances, porches, walkways, balconies and shopfronts.'
+    uses: 'Glass canopies. Designed to resist wind and other climate conditions.'
   },
   'glass-door-sliding-folding-system': {
     short: 'Sliding & Folding Systems',
     seoTitle: 'Glass Sliding & Folding Door Systems, Rollers & Tracks',
     description: 'Rollers, top tracks, hinges, stoppers and floor guides for sliding and folding glass doors.',
     aka: ['sliding glass door roller', 'glass door sliding system', 'folding glass door hardware', 'glass sliding track', 'top hung sliding system', 'glass door floor guide', 'sliding door stopper', 'frameless sliding door kit'],
-    uses: 'Frameless sliding and folding glass doors, glass partitions, office cabins, movable glass walls and shopfronts.'
+    uses: 'Sliding and folding glass doors.'
   },
   'shower-glass-fittings': {
     short: 'Shower & Railing Fittings',
     seoTitle: 'Shower Glass Fittings, Sliding Door Handles & Railing Fittings',
     description: 'Sliding door handles, knobs, rod connectors, tracks and railing fittings for shower enclosures.',
     aka: ['shower cubicle fittings', 'shower enclosure hardware', 'shower glass handle', 'shower door knob', 'shower sliding kit', 'glass to wall rod connector', 'support bar connector', 'railing fittings'],
-    uses: 'Frameless shower cubicles and enclosures, bathroom glass partitions and glass railings.'
+    uses: 'Different types of shower cubicles and shower screens.'
   },
   'patch-fittings': {
     short: 'Patch Fittings',
     seoTitle: 'Glass Door Patch Fittings & Patch Locks',
     description: 'Top, bottom and over-panel patches, pivots and patch locks for frameless glass doors.',
     aka: ['glass door patch fitting', 'top patch', 'bottom patch', 'over panel patch', 'patch lock', 'corner patch', 'frameless glass door fittings', 'toughened glass door fittings', 'glass door pivot'],
-    uses: 'Frameless toughened glass entrance doors with floor springs, shopfronts, offices and showrooms.'
+    uses: 'Frameless glass doors.'
   },
   'mortise-handles': {
     short: 'Mortise Handles',
     seoTitle: 'Stainless Steel Mortise Handles, Locks & Cylinders',
-    description: 'Lever handles on rose and plate, mortise locks, cylinders and key holes for timber doors.',
+    description: 'Lever handles on rose and plate, mortise locks, cylinders and key holes.',
     aka: ['mortise lever handle', 'door handle on rose', 'door handle on plate', 'mortise lock', 'mortise lock body', 'euro profile cylinder', 'key hole escutcheon', 'SS door handle', 'stainless steel lever handle'],
-    uses: 'Timber and flush doors in homes, apartments, hotels, hospitals, offices and institutional buildings.'
+    uses: 'Doors fitted with a mortise lock.'
   },
   'glass-door-handles': {
     short: 'Glass Door Handles',
     seoTitle: 'Stainless Steel Glass Door Pull Handles',
     description: 'H, D, S and C-type pull handles in round and square profiles, including timber-inlay designs.',
     aka: ['glass door pull handle', 'H type handle', 'D type handle', 'S type handle', 'C type handle', 'back to back pull handle', 'SS pipe handle', 'square pull handle', 'wooden inlay handle', 'entrance door handle'],
-    uses: 'Frameless glass entrance doors, timber main doors, shopfronts, malls, hotels and corporate offices.'
+    uses: 'Glass doors.'
   },
   'glass-connectors': {
     short: 'Glass Connectors',
     seoTitle: 'Glass Connectors, Glass Clamps & Glass Hinges',
     description: 'Cast and sheet-metal glass-to-glass and wall-to-glass connectors, floor mounts and glass hinges.',
     aka: ['glass clamp', 'glass to glass connector', 'glass to wall connector', '90 degree glass connector', '180 degree glass connector', '135 degree glass connector', 'shower glass hinge', 'glass partition connector', 'balustrade clamp', 'floor mount'],
-    uses: 'Glass partitions, shower enclosures, balustrades, glass railings, office cabins and display enclosures.'
+    uses: 'Glass-to-glass and wall-to-glass joints, for different applications and designs.'
   },
   'floor-spring-and-door-closer': {
     short: 'Floor Springs & Closers',
     seoTitle: 'Hydraulic Floor Springs & Door Closers',
     description: 'Hydraulic floor spring and door closer tested to 5,00,000 cycles, with top pivots and bottom strips.',
     aka: ['hydraulic floor spring', 'floor spring for glass door', 'double action floor spring', 'overhead door closer', 'hydraulic door closer', 'top pivot set', 'bottom strip', 'glass door floor spring'],
-    uses: 'Heavy frameless glass entrance doors and timber doors in commercial, retail and public buildings.'
+    uses: 'Frameless glass, wooden and metal doors.'
   }
 };
 
@@ -110,19 +120,20 @@ export const INDUSTRIES = [
 ];
 
 export const APPLICATIONS = [
-  { title: 'Structural glazing & facades', image: 'assets/images/slider001.jpg', categoryId: 'spider-fittings' },
+  { title: 'Structural glazing & facades', image: 'assets/images/banner-spider.webp', categoryId: 'spider-fittings' },
   { title: 'Glass canopies', image: 'assets/images/slider002.jpg', categoryId: 'canopy-fittings' },
-  { title: 'Frameless glass entrances', image: 'assets/images/slider007.jpg', categoryId: 'patch-fittings' },
+  { title: 'Frameless glass entrances', image: 'assets/images/banner-pull.webp', categoryId: 'glass-door-handles' },
   { title: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', categoryId: 'glass-door-sliding-folding-system' },
-  { title: 'Timber & interior doors', image: 'assets/images/slider006.jpg', categoryId: 'mortise-handles' },
+  { title: 'Timber & interior doors', image: 'assets/images/banner-mortise.webp', categoryId: 'mortise-handles' },
   { title: 'Balustrades & partitions', image: 'assets/images/slider010.jpg', categoryId: 'glass-connectors' }
 ];
 
 export const HERO_IMAGES = [
-  { src: 'assets/images/slider001.jpg', label: 'Structural glazing with HART spider fittings' },
+  { src: 'assets/images/hero-spider.webp', label: 'HART spider fitting on a glass facade' },
   { src: 'assets/images/slider005.jpg', label: 'HART patch fittings and patch lock' },
-  { src: 'assets/images/slider007.jpg', label: 'Frameless glass entrance hardware' },
+  { src: 'assets/images/hero-pull.webp', label: 'HART pull handles on a glass entrance' },
   { src: 'assets/images/slider008.jpg', label: 'HART glass-to-glass connectors' },
+  { src: 'assets/images/hero-mortise.webp', label: 'HART mortise handle on a timber door' },
   { src: 'assets/images/slider003.jpg', label: 'Folding glass door system' },
   { src: 'assets/images/slider010.jpg', label: 'Point-fixed glass balustrade' }
 ];
@@ -132,7 +143,7 @@ export const FEATURED_CODES = ['ASF-01', 'APF-08', 'AFS-01', 'AGSF-R-1', 'APH-02
 // Copy edited from the original website text (spelling and grammar only).
 export const COPY = {
   about: [
-    'Alfa Industries is a leading manufacturer of corrosion-resistant, high-grade AISI 316 / 304 stainless steel architectural hardware fittings. Our products are manufactured under the brand name HART.',
+    'Alfa Hardware Industries is a leading manufacturer of corrosion-resistant, high-grade AISI 316 / 304 stainless steel architectural hardware fittings. Our products are manufactured under the brand name HART.',
     'Our product portfolio is in demand for its design, polish and finish, dimensional accuracy and durability.',
     'HART products are used worldwide in commercial, industrial, domestic and international projects.',
     'Our organisation is backed by an experienced team that helps clients understand their requirements and recommends the right products accordingly.'
@@ -150,6 +161,12 @@ export const COPY = {
   vision:
     'Over the years we have introduced a high-quality, up-to-date product range to stay ahead of the competition. We continuously adapt to market demand and client-specified requirements.'
 };
+
+// Message on the back cover of the HART brochure
+export const CLOSING_MESSAGE = [
+  'At HART, we constantly endeavor to raise the bar for excellence – be it in our designs, manufacturing or consumer relationship. We are grateful to have you as our valued client, associate and well-wisher and in order to meet your expectations – or even surpass it – we urge you to share your views with us at your convenience, so that we can improve upon perfection.',
+  'We reiterate our commitment to deliver the most versatile range of architectural hardware fittings that translate your dream into a magical reality.'
+];
 
 export const MACHINE_CATEGORIES = [
   { id: 'all', label: 'All machinery' },
@@ -305,17 +322,17 @@ export const MACHINES = [
 export const FAQS = [
   {
     category: 'Company & Plant',
-    q: 'Who is Alfa Industries and what is the HART brand?',
-    a: 'Alfa Industries is an ISO 9001:2008 certified Indian manufacturer based in Shapar (Veraval), Rajkot, Gujarat. We engineer and produce premium architectural hardware under the registered trademark brand HART, specializing in corrosion-resistant AISI 316 and AISI 304 stainless steel fittings for point-fixed glass facades, frameless glass doors, shower cubicles, sliding systems, and floor springs.'
+    q: 'Who is Alfa Hardware Industries and what is the HART brand?',
+    a: 'Alfa Hardware Industries is an ISO 9001:2008 certified Indian manufacturer based in Shapar (Veraval), Rajkot, Gujarat. We engineer and produce premium architectural hardware under the registered trademark brand HART, specializing in corrosion-resistant AISI 316 and AISI 304 stainless steel fittings for point-fixed glass facades, frameless glass doors, shower cubicles, sliding systems, and floor springs.'
   },
   {
     category: 'Company & Plant',
-    q: 'Where is Alfa Industries manufacturing plant located?',
-    a: 'Our plant is located at Survey No. 257, Plot No. 1-A, Opp. Supreme Polymers, Behind Maruti Petrol Pump, Shapar (Veraval) 360024, District Rajkot, Gujarat, India. All engineering, machining, pressing, welding, grinding, and surface buffing are carried out 100% in-house under one roof.'
+    q: 'Where is Alfa Hardware Industries manufacturing plant located?',
+    a: 'Our plant is located between Ribda-Kolithad Road, Daliya, Rajkot 360070, Gujarat, India. Our office is at Survey No. 257, Plot No. 1-A, Inside Captain Gate, Shapar-Veraval, Rajkot 360024. All engineering, machining, pressing, welding, grinding, and surface buffing are carried out 100% in-house under one roof.'
   },
   {
     category: 'Company & Plant',
-    q: 'What in-house machinery and production infrastructure does Alfa Industries operate?',
+    q: 'What in-house machinery and production infrastructure does Alfa Hardware Industries operate?',
     a: 'Our facility is equipped with 4-Axis Vertical Machining Centers (VMC), CNC turning lathes, heavy hydraulic deep-drawing presses up to 200 Tons, hydraulic sheet and tube bending machines, power presses, surface batch grinders, centreless round pipe grinders, contour deburring grinders, precision threading & tapping machinery, heavy radial drills, high-speed cutting units, argon shielded TIG welding stations, and multi-stage mirror buffing lines.'
   },
   {
@@ -331,17 +348,17 @@ export const FAQS = [
   {
     category: 'Quality & Testing',
     q: 'What certifications and endurance testing standards does HART hardware satisfy?',
-    a: 'Alfa Industries is certified under ISO 9001:2008 for quality management across all manufacturing stages. Our movement hardware—including the AFS-01 hydraulic floor spring and ADC-01 overhead door closer—is endurance tested to 5,00,000 continuous operating cycles without oil leakage or loss of damping control.'
+    a: 'Alfa Hardware Industries is certified under ISO 9001:2008 for quality management across all manufacturing stages. Our movement hardware—including the AFS-01 hydraulic floor spring and ADC-01 overhead door closer—is endurance tested to 5,00,000 continuous operating cycles without oil leakage or loss of damping control.'
   },
   {
     category: 'Customization & OEM',
-    q: 'Does Alfa Industries manufacture custom hardware, bespoke fittings, or OEM components?',
+    q: 'Does Alfa Hardware Industries manufacture custom hardware, bespoke fittings, or OEM components?',
     a: 'Yes. With our in-house VMC/CNC tooling and engineering team, we develop custom architectural hardware, customized spider arms, bespoke glass-to-wall brackets, and OEM components tailored to CAD drawings and structural specifications provided by architects and facade consultants.'
   },
   {
     category: 'Search & Google Lens',
     q: 'Can I search for HART hardware and machines using Google Lens or visual search?',
-    a: 'Yes. All 185 HART products across 9 categories are indexed with high-resolution imagery, official item codes (e.g. ASF-01, APF-08, AFS-01, AGC-03), and technical specifications. Every product photo is published with its item code, name and material in the file name, alt text and structured data, so Google Lens and Google Images can match a photo of a HART fitting to its product page here.'
+    a: 'Yes. All 216 HART products across 9 categories are indexed with high-resolution imagery, official item codes (e.g. ASF-01, APF-08, AFS-01, AGC-03), and technical specifications. Every product photo is published with its item code, name and material in the file name, alt text and structured data, so Google Lens and Google Images can match a photo of a HART fitting to its product page here.'
   },
   {
     category: 'Orders & Enquiries',
@@ -382,9 +399,13 @@ export const decode = (s = '') =>
 
 export const asset = (path) => (path ? `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}` : '');
 
-// WebP sources for the large slider photos (generated by `npm run images`):
-// phones get the 640px file, larger screens the full-width one.
+// Responsive WebP sources for the large photos: phones get the 640px file.
+// Slider photos come from `npm run images`; banners are cropped from the category photos,
+// and the hero versions are the same crops darkened behind the headline.
+const BANNER_WIDTHS = { spider: 1020, mortise: 1030, pull: 990 };
 export function photoSrcSet(src) {
+  const banner = src.match(/^assets\/images\/(?:banner|hero)-(\w+)\.webp$/);
+  if (banner) return `${asset(src.replace('.webp', '-640.webp'))} 640w, ${asset(src)} ${BANNER_WIDTHS[banner[1]]}w`;
   if (!/^assets\/images\/slider\d+\.jpg$/.test(src)) return undefined;
   const base = src.replace(/\.jpg$/, '');
   return `${asset(base + '-640.webp')} 640w, ${asset(base + '.webp')} 972w`;
@@ -415,6 +436,11 @@ export function productImage(product, size = 'full') {
   return asset(productSeoImagePath(product)) || images.fullOnline;
 }
 
+// Card photo sources; ranges with new photography have a larger full-size file
+export function productSrcSet(product) {
+  return `${productImage(product, 'thumb')} 450w, ${productImage(product)} ${product.images.fullWidth || 800}w`;
+}
+
 // Descriptive alt text so search engines (Google Images / Lens) know what each photo shows
 export function productAlt(product) {
   const material = product.specifications?.Material;
@@ -429,9 +455,10 @@ export function productDescription(product) {
   const specs = product.specifications || {};
   const extra = (product.subtitles || []).slice(1).map(decode).join(' ');
   return [
-    `HART ${product.code} ${decode(product.title)}${extra ? ' ' + extra : ''} by Alfa Industries, Rajkot, India.`,
+    `HART ${product.code} ${decode(product.title)}${extra ? ' ' + extra : ''} by Alfa Hardware Industries, Rajkot, India.`,
     specs.Material && `Material: ${specs.Material}.`,
     specs.Finish && `Finish: ${specs.Finish}.`,
+    specs.Color && `Color: ${specs.Color}.`,
     specs.Tested && `Tested: ${specs.Tested}.`,
     meta && `Part of the ${meta.short} range, used for ${meta.uses.charAt(0).toLowerCase() + meta.uses.slice(1)}`
   ]
@@ -455,7 +482,7 @@ export function materialGroup(product) {
 }
 
 export function hasFinish(product, finishId) {
-  return (product.specifications?.Finish || '').toLowerCase().includes(finishId);
+  return (product.specifications?.Finish || product.specifications?.Color || '').toLowerCase().includes(finishId);
 }
 
 export function shortMaterial(product) {
@@ -490,13 +517,10 @@ export function searchProducts(query) {
   return AlfaHardwareAPI.searchProducts(query);
 }
 
-export function getCatalogues() {
-  const cats = AlfaHardwareAPI.getCategories();
-  return AlfaHardwareAPI.getDownloads().map((d) => {
-    const cat = cats.find((c) => c.catalogPdfLocal === d.pdfLocalPath);
-    return { ...d, category: cat || null };
-  });
-}
+export const BROCHURE = { pdfLocalPath: 'assets/pdf/hart-complete-brochure.pdf', detail: 'PDF, 39 pages, 2 MB' };
+
+// One PDF per range
+export const getCatalogues = () => AlfaHardwareAPI.getDownloads();
 
 export const TOTAL_PRODUCTS = AlfaHardwareAPI.getAllProducts().length;
 export const TOTAL_CATEGORIES = AlfaHardwareAPI.getCategories().length;

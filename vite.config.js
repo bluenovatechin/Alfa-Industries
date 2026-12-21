@@ -82,6 +82,8 @@ function slimDataset() {
       const { alfaHardwareData: d } = await import('./alfa_hardware_data.js');
       const slim = {
         meta: d.meta,
+        // seo-build.js may already have applied src/data/catalogueUpdates.js to this object
+        catalogueUpdatesApplied: d.catalogueUpdatesApplied,
         products: d.products.map(({ rawHtml, ...p }) => p),
         categories: d.categories.map(({ products, ...c }) => c),
         pages: { 'download.html': d.pages['download.html'] }

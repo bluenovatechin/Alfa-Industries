@@ -6,7 +6,7 @@ import {
 import { href, navigate } from '../lib/router';
 import {
   COPY, APPLICATIONS, HERO_IMAGES, FEATURED_CODES, PROCESS, MACHINES,
-  getCategories, getProduct, productImage, onImageError, asset, photoSrcSet, TOTAL_PRODUCTS, TOTAL_CATEGORIES, getCatalogues
+  getCategories, getProduct, productImage, onImageError, asset, photoSrcSet, TOTAL_PRODUCTS, TOTAL_CATEGORIES, getCatalogues, BROCHURE
 } from '../data/catalog';
 import ProductCard from '../components/ProductCard';
 import CtaBand from '../components/CtaBand';
@@ -113,15 +113,15 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           <div className="hero-copy">
             <div className="eyebrow eyebrow-light hero-eyebrow-animated">
               <span className="hero-pulse-dot" />
-              <span>HART by Alfa Industries · Rajkot, India</span>
+              <span>HART by Alfa Hardware · Rajkot, India</span>
             </div>
             <h1 className="hero-title">
               Stainless steel hardware for glass&nbsp;facades, doors and&nbsp;interiors.
             </h1>
             <p className="hero-lead">
               We design and manufacture {TOTAL_PRODUCTS} architectural fittings in AISI 316 and 304 stainless steel,
-              from spider and patch fittings to handles and floor springs. Everything is made in-house under
-              ISO 9001:2008 procedures.
+              from spider and patch fittings to handles and floor springs. Everything is made in-house to
+              ISO 9001:2008 quality standards.
             </p>
 
             <form className="hero-search" onSubmit={submitSearch} role="search">
@@ -151,7 +151,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           <ul className="credentials hero-credentials-glass">
             <li>
               <ShieldCheck size={22} className="cred-icon" />
-              <div><strong>ISO 9001:2008</strong><span>Certified quality system</span></div>
+              <div><strong>ISO 9001:2008</strong><span>Quality standards</span></div>
             </li>
             <li>
               <Gem size={22} className="cred-icon" />
@@ -301,7 +301,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow">Why Alfa Industries</div>
+              <div className="eyebrow">Why Alfa Hardware Industries</div>
               <h2 className="section-title">Quality, service and continuous development</h2>
             </div>
             <a href={href('/quality')} className="text-link text-link-lg">
@@ -330,14 +330,21 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
         <div className="container catalogue-strip">
           <div>
             <div className="eyebrow">Technical catalogues</div>
-            <h2 className="section-title section-title-sm">Download PDF catalogues for all {catalogues.length} ranges</h2>
+            <h2 className="section-title section-title-sm">Download PDF catalogues for all {TOTAL_CATEGORIES} ranges</h2>
+            <a href={asset(BROCHURE.pdfLocalPath)} target="_blank" rel="noreferrer" className="btn btn-brand catalogue-main-link">
+              <Download size={16} /> Download complete brochure
+            </a>
+            <p className="catalogue-detail">{BROCHURE.detail}</p>
           </div>
-          <div className="catalogue-chips">
-            {catalogues.map((c) => (
-              <a key={c.pdfLocalPath} href={asset(c.pdfLocalPath)} target="_blank" rel="noreferrer" className="catalogue-chip">
-                <Download size={14} /> {c.title}
-              </a>
-            ))}
+          <div>
+            <h3 className="catalogue-choose">Or choose one range</h3>
+            <div className="catalogue-chips">
+              {catalogues.map((c) => (
+                <a key={c.pdfLocalPath} href={asset(c.pdfLocalPath)} target="_blank" rel="noreferrer" className="catalogue-chip">
+                  <Download size={14} /> {c.title}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>

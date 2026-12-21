@@ -9,5 +9,5 @@ export function whatsappHref(text) {
 }
 
 export function quickEnquiryText(items) {
-  return `Hello Alfa Industries,\n\nPlease send a quotation for the following HART products:\n\n${itemsToLines(items)}\n\nThank you.`;
+  return `Hello Alfa Hardware Industries,\n\nPlease send a quotation for the following HART products:\n\n${itemsToLines(items)}\n\nThank you.`;
 }

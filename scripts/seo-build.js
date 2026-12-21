@@ -4,12 +4,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { alfaHardwareData } from '../alfa_hardware_data.js';
+import { alfaHardwareData } from '../src/data/alfaData.js';
 import { routeSeo, jsonLdText } from '../src/lib/seo.js';
 import {
-  COMPANY, COPY, CATEGORY_META, FAQS, MACHINES, PROCESS, INDUSTRIES, decode,
+  COMPANY, COPY, BROCHURE, CLOSING_MESSAGE, CATEGORY_META, FAQS, MACHINES, PROCESS, INDUSTRIES, decode,
   productPath, productSeoImagePath, productAlt, productDescription, categoryName
 } from '../src/data/catalog.js';
+import { FOLDING_SYSTEM } from '../src/data/foldingSystem.js';
 
 const { categories, products } = alfaHardwareData;
 const TODAY = new Date().toISOString().split('T')[0];
@@ -55,9 +56,9 @@ function shell(siteUrl, crumbs, main) {
     ? `<nav aria-label="Breadcrumb">${[link('/', 'Home'), ...crumbs.map((c, i) => (i < crumbs.length - 1 ? link(c.path, c.name) : `<span>${esc(c.name)}</span>`))].join(' › ')}</nav>`
     : '';
   return `
-<div class="seo-static" style="max-width:1100px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;line-height:1.6;color:#0f1419">
+<div class="seo-static" style="max-width:1100px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;line-height:1.6;color:#0a0d14">
   <header>
-    <a href="${siteUrl}/"><img src="${siteUrl}/assets/images/logo.png" alt="HART by Alfa Industries logo" width="180" height="60" /></a>
+    <a href="${siteUrl}/"><img src="${siteUrl}/assets/images/alfa-logo.svg" alt="Alfa Hardware Industries" width="188" height="60" /> <img src="${siteUrl}/assets/images/hart-logo.png" alt="HART, for life time steel" width="176" height="60" /></a>
     <nav aria-label="Main">
       ${link('/', 'Home')} · ${link('/products/', 'Products')} · ${link('/company/', 'Company & Plant')} · ${link('/quality/', 'Quality')} · ${link('/contact/', 'Contact')}
     </nav>
@@ -70,14 +71,15 @@ function shell(siteUrl, crumbs, main) {
 ${main}
   </main>
   <footer>
-    <h2>Alfa Industries – HART architectural hardware</h2>
+    <h2>Alfa Hardware Industries – HART architectural hardware</h2>
     <address>
       ${esc(COMPANY.addressLines.join(' '))}<br />
+      Plant: ${esc(COMPANY.plantLines.join(' '))}<br />
       Phone: <a href="${COMPANY.phoneHref}">${esc(COMPANY.phone)}</a> ·
       ${COMPANY.contacts.map((c) => `${esc(c.name)}: <a href="tel:${c.tel}">${esc(c.phone)}</a>`).join(' · ')}<br />
-      Email: <a href="mailto:${COMPANY.email}">${esc(COMPANY.email)}</a>
+      Email: <a href="mailto:${COMPANY.salesEmail}">${esc(COMPANY.salesEmail)}</a>, <a href="mailto:${COMPANY.email}">${esc(COMPANY.email)}</a>
     </address>
-    <p>${esc(COMPANY.certification)} certified manufacturer of stainless steel architectural hardware, Shapar (Veraval), Rajkot, Gujarat, India.</p>
+    <p>An ${esc(COMPANY.certification)} company making stainless steel architectural hardware in Rajkot, Gujarat, India.</p>
   </footer>
 </div>`;
 }
@@ -87,12 +89,12 @@ function productFigure(siteUrl, p, { heading = 'h3', lazy = true } = {}) {
   return `<article>
       <a href="${siteUrl}${productPath(p)}">
         <figure>
-          <img src="${siteUrl}/${productSeoImagePath(p)}" srcset="${siteUrl}/${p.images.thumbnailLocal} 450w, ${siteUrl}/${productSeoImagePath(p)} 800w" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw" alt="${esc(productAlt(p))}" title="HART ${esc(p.code)} ${esc(decode(p.title))}" width="450" height="311"${lazy ? ' loading="lazy"' : ''} />
+          <img src="${siteUrl}/${productSeoImagePath(p)}" srcset="${siteUrl}/${p.images.thumbnailLocal} 450w, ${siteUrl}/${productSeoImagePath(p)} ${p.images.fullWidth || 800}w" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw" alt="${esc(productAlt(p))}" title="HART ${esc(p.code)} ${esc(decode(p.title))}" width="450" height="311"${lazy ? ' loading="lazy"' : ''} />
           <figcaption>${esc(productAlt(p))}</figcaption>
         </figure>
       </a>
       <${heading}><a href="${siteUrl}${productPath(p)}">HART ${esc(p.code)} – ${esc(decode(p.title))}</a></${heading}>
-      <p>${[specs.Material && `Material: ${esc(specs.Material)}`, specs.Finish && `Finish: ${esc(specs.Finish)}`, specs.Tested && `Tested: ${esc(specs.Tested)}`].filter(Boolean).join(' · ')}</p>
+      <p>${[specs.Material && `Material: ${esc(specs.Material)}`, specs.Finish && `Finish: ${esc(specs.Finish)}`, specs.Color && `Color: ${esc(specs.Color)}`, specs.Tested && `Tested: ${esc(specs.Tested)}`].filter(Boolean).join(' · ')}</p>
     </article>`;
 }
 
@@ -111,25 +113,36 @@ const machineList = (headingTag = 'h3') =>
 const faqHtml = () =>
   FAQS.map((f) => `<section><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></section>`).join('\n');
 
+const row = (cells, tag = 'td') => `<tr>${cells.map((c) => `<${tag}>${esc(c)}</${tag}>`).join('')}</tr>`;
+
+const foldingHtml = () => `
+    <h2>${esc(FOLDING_SYSTEM.title)}</h2>
+    <p>${esc(FOLDING_SYSTEM.lead)}</p>
+    <ul>${FOLDING_SYSTEM.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+    <h3>Panel sizes</h3>
+    <dl>${FOLDING_SYSTEM.limits.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}${FOLDING_SYSTEM.panels.map(([n, d, w]) => `<dt>${esc(n)}</dt><dd>${esc(w)} (${esc(d)})</dd>`).join('')}</dl>
+    <h3>Calculation of glass weight</h3>
+    <table>${row(['Glass thickness', 'Approx. weight per sq. ft.'], 'th')}${FOLDING_SYSTEM.glassWeights.map((r) => row(r)).join('')}</table>`;
+
 function bodyFor(siteUrl, segments) {
   const [page, catId, slug] = segments;
 
   if (!page) {
     return shell(siteUrl, [], `
-    <h1>HART stainless steel architectural hardware by Alfa Industries, Rajkot</h1>
+    <h1>HART stainless steel architectural hardware by Alfa Hardware Industries, Rajkot</h1>
     <p>${esc(COPY.about.join(' '))}</p>
-    <p>We design and manufacture ${products.length} architectural fittings in AISI 316 and 304 stainless steel across ${categories.length} ranges, made 100% in-house at our plant in Shapar (Veraval), Rajkot, Gujarat, India, under ISO 9001:2008 procedures.</p>
-    <img src="${siteUrl}/assets/images/slider001.jpg" srcset="${siteUrl}/assets/images/slider001-640.webp 640w, ${siteUrl}/assets/images/slider001.webp 972w" sizes="100vw" alt="Structural glazing with HART stainless steel spider fittings by Alfa Industries" width="972" height="462" />
+    <p>We design and manufacture ${products.length} architectural fittings in AISI 316 and 304 stainless steel across ${categories.length} ranges, made in-house in Rajkot, Gujarat, India, to ISO 9001:2008 quality standards.</p>
+    <img src="${siteUrl}/assets/images/hero-spider.webp" srcset="${siteUrl}/assets/images/hero-spider-640.webp 640w, ${siteUrl}/assets/images/hero-spider.webp 1020w" sizes="100vw" alt="HART stainless steel spider fitting on a glass facade" width="1020" height="620" />
     <h2>Product ranges</h2>
     <ul>${categories.map((c) => categoryBlurb(siteUrl, c)).join('\n')}</ul>
-    <h2>Industries and projects we supply</h2>
+    <h2>Industries we serve</h2>
     <ul>${INDUSTRIES.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
     <h2>Manufacturing plant and machinery</h2>
     <p>${esc(COPY.infrastructure)}</p>
-    <ul>${MACHINES.map((m) => `<li>${esc(m.name)} – ${esc(m.capacity)}</li>`).join('')}</ul>
+    <ul>${MACHINES.map((m) => `<li>${esc(m.name)}</li>`).join('')}</ul>
     <p><a href="${siteUrl}/company/">See our plant and machinery in detail</a></p>
     <h2>Download PDF catalogues</h2>
-    <ul>${categories.filter((c) => c.catalogPdfLocal).map((c) => `<li><a href="${siteUrl}/${c.catalogPdfLocal}">HART ${esc(c.name)} catalogue (PDF)</a></li>`).join('')}</ul>`);
+    <ul><li><a href="${siteUrl}/${BROCHURE.pdfLocalPath}">Complete HART brochure (${BROCHURE.detail})</a></li>${categories.filter((c) => c.catalogPdfLocal).map((c) => `<li><a href="${siteUrl}/${c.catalogPdfLocal}">HART ${esc(c.name)} catalogue (PDF)</a></li>`).join('')}</ul>`);
   }
 
   if (page === 'products') {
@@ -147,17 +160,20 @@ function bodyFor(siteUrl, segments) {
       <h1>HART ${esc(product.code)} – ${esc(decode(product.title))}</h1>
       <figure>
         <img src="${siteUrl}/${productSeoImagePath(product)}" alt="${esc(productAlt(product))}" title="HART ${esc(product.code)} ${esc(decode(product.title))}" />
-        <figcaption>${esc(productAlt(product))} – manufactured by Alfa Industries, Rajkot, India</figcaption>
+        <figcaption>${esc(productAlt(product))} – manufactured by Alfa Hardware Industries, Rajkot, India</figcaption>
       </figure>
+      ${product.images.drawingLocal ? `<figure><img src="${siteUrl}/${product.images.drawingLocal}" alt="HART ${esc(product.code)} design drawing with dimensions" loading="lazy" /><figcaption>Design drawing, dimensions in mm</figcaption></figure>` : ''}
       <p>${esc(productDescription(product))}</p>
       <h2>Specifications</h2>
       <dl>
         <dt>Item code</dt><dd>${esc(product.code)}</dd>
-        <dt>Brand</dt><dd>HART (Alfa Industries)</dd>
+        <dt>Brand</dt><dd>HART (Alfa Hardware Industries)</dd>
         <dt>Range</dt><dd><a href="${siteUrl}/products/${product.categoryId}/">${esc(cat?.name || '')}</a></dd>
         ${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('\n        ')}
-        <dt>Made in</dt><dd>Shapar (Veraval), Rajkot, Gujarat, India</dd>
+        <dt>Made in</dt><dd>Rajkot, Gujarat, India</dd>
       </dl>
+      ${product.features ? `<h2>Features</h2><ul>${product.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      ${(product.images.details || []).map((d) => `<figure><img src="${siteUrl}/${d.fullLocal}" alt="HART ${esc(product.code)}: ${esc(d.label)}" loading="lazy" /><figcaption>${esc(d.label)}</figcaption></figure>`).join('')}
       ${cat?.catalogPdfLocal ? `<p><a href="${siteUrl}/${cat.catalogPdfLocal}">Download the HART ${esc(cat.name)} catalogue (PDF)</a></p>` : ''}
       <p><a href="${siteUrl}/contact/?ref=${encodeURIComponent(product.code)}">Request a quotation for ${esc(product.code)}</a></p>
     </article>
@@ -171,17 +187,19 @@ function bodyFor(siteUrl, segments) {
       const items = products.filter((p) => p.categoryId === cat.id);
       return shell(siteUrl, [{ name: 'Products', path: '/products/' }, { name: meta.short || cat.name, path: `/products/${cat.id}/` }], `
     <h1>HART ${esc(meta.seoTitle || cat.name)}</h1>
-    <p>${esc(meta.description || '')} ${items.length} products manufactured by Alfa Industries, Rajkot in AISI 316 / 304 stainless steel.</p>
+    <p>${esc(meta.description || '')} ${items.length} products manufactured by Alfa Hardware Industries, Rajkot.</p>
     ${meta.uses ? `<p><strong>Applications:</strong> ${esc(meta.uses)}</p>` : ''}
     ${meta.aka ? `<p><strong>Also searched as:</strong> ${esc(meta.aka.join(', '))}</p>` : ''}
     ${cat.catalogPdfLocal ? `<p><a href="${siteUrl}/${cat.catalogPdfLocal}">Download the ${esc(cat.name)} catalogue (PDF)</a></p>` : ''}
+    ${cat.dimensionsPdf ? `<p><a href="${siteUrl}/${cat.dimensionsPdf.pdfLocalPath}">${esc(cat.dimensionsPdf.label)}</a></p>` : ''}
     <h2>${esc(cat.name)} – all ${items.length} item codes</h2>
-    ${items.map((p, i) => productFigure(siteUrl, p, { lazy: i > 3 })).join('\n')}`);
+    ${items.map((p, i) => productFigure(siteUrl, p, { lazy: i > 3 })).join('\n')}
+    ${cat.id === FOLDING_SYSTEM.categoryId ? foldingHtml() : ''}`);
     }
 
     return shell(siteUrl, [{ name: 'Products', path: '/products/' }], `
     <h1>HART architectural hardware catalogue – ${products.length} products</h1>
-    <p>The complete HART range of stainless steel architectural hardware by Alfa Industries, Rajkot: ${categories.length} ranges for glass facades, canopies, frameless glass doors, shower enclosures, partitions and timber doors.</p>
+    <p>The complete HART range of stainless steel architectural hardware by Alfa Hardware Industries, Rajkot: ${categories.length} ranges for glass facades, canopies, frameless glass doors, shower enclosures, partitions and timber doors.</p>
     ${categories.map((c) => {
       const meta = CATEGORY_META[c.id] || {};
       return `<section>
@@ -194,27 +212,29 @@ function bodyFor(siteUrl, segments) {
 
   if (page === 'company') {
     return shell(siteUrl, [{ name: 'Company', path: '/company/' }], `
-    <h1>Alfa Industries – makers of HART architectural hardware, Rajkot</h1>
+    <h1>Alfa Hardware Industries – makers of HART architectural hardware, Rajkot</h1>
     ${COPY.about.map((p) => `<p>${esc(p)}</p>`).join('\n')}
     <p>${esc(COPY.welcome)}</p>
     <dl>
-      <dt>Company</dt><dd>Alfa Industries</dd>
+      <dt>Company</dt><dd>Alfa Hardware Industries</dd>
       <dt>Brand</dt><dd>HART – “For Life Time Steel”</dd>
       <dt>Certification</dt><dd>${esc(COMPANY.certification)}</dd>
       <dt>Materials</dt><dd>AISI 316 and AISI 304 stainless steel</dd>
       <dt>Portfolio</dt><dd>${products.length} products in ${categories.length} ranges</dd>
-      <dt>Plant location</dt><dd>${esc(COMPANY.addressLines.join(' '))}</dd>
+      <dt>Office</dt><dd>${esc(COMPANY.addressLines.join(' '))}</dd>
+      <dt>Manufacturing plant</dt><dd>${esc(COMPANY.plantLines.join(' '))}</dd>
       <dt>Contact persons</dt><dd>${COMPANY.contacts.map((c) => `${esc(c.name)} (${esc(c.phone)})`).join(', ')}</dd>
     </dl>
     <h2>Industries we serve</h2>
     <ul>${INDUSTRIES.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-    <h2>Manufacturing plant and machinery in Shapar (Veraval), Rajkot</h2>
+    <h2>Manufacturing plant and machinery</h2>
     <p>${esc(COPY.infrastructure)}</p>
     <ul>${machineList()}</ul>
     <h2>In-house production process</h2>
     <ol>${PROCESS.map((s) => `<li><strong>${esc(s.title)}</strong> – ${esc(s.text)}</li>`).join('')}</ol>
     <h2>Frequently asked questions</h2>
-    ${faqHtml()}`);
+    ${faqHtml()}
+    ${CLOSING_MESSAGE.map((p) => `<p>${esc(p)}</p>`).join('\n')}`);
   }
 
   if (page === 'quality') {
@@ -235,14 +255,16 @@ function bodyFor(siteUrl, segments) {
 
   if (page === 'contact') {
     return shell(siteUrl, [{ name: 'Contact', path: '/contact/' }], `
-    <h1>Contact Alfa Industries, Shapar (Veraval), Rajkot</h1>
-    <p>For HART architectural hardware quotations, dealer enquiries, custom fabrication and OEM orders, contact our plant directly.</p>
-    <h2>Plant address</h2>
+    <h1>Contact Alfa Hardware Industries, Rajkot</h1>
+    <p>For HART architectural hardware quotations, dealer enquiries and customised designs, contact us directly.</p>
+    <h2>Office</h2>
     <address>${COMPANY.addressLines.map(esc).join('<br />')}</address>
     <p><a href="${COMPANY.mapsUrl}">Open in Google Maps</a></p>
+    <h2>Manufacturing plant</h2>
+    <address>${COMPANY.plantLines.map(esc).join('<br />')}</address>
     <h2>Contact persons</h2>
     <ul>${COMPANY.contacts.map((c) => `<li>${esc(c.name)} – <a href="tel:${c.tel}">${esc(c.phone)}</a></li>`).join('')}</ul>
-    <p>Office: <a href="${COMPANY.phoneHref}">${esc(COMPANY.phone)}</a> · Email: <a href="mailto:${COMPANY.email}">${esc(COMPANY.email)}</a> · WhatsApp: <a href="https://wa.me/${COMPANY.whatsapp}">+${esc(COMPANY.whatsapp)}</a></p>`);
+    <p>Office: <a href="${COMPANY.phoneHref}">${esc(COMPANY.phone)}</a> · Email: <a href="mailto:${COMPANY.salesEmail}">${esc(COMPANY.salesEmail)}</a>, <a href="mailto:${COMPANY.email}">${esc(COMPANY.email)}</a> · WhatsApp: <a href="https://wa.me/${COMPANY.whatsapp}">+${esc(COMPANY.whatsapp)}</a></p>`);
   }
 
   return '';
@@ -285,7 +307,7 @@ function renderRoute(baseHtml, siteUrl, publicDir, segments) {
     // Home: start the hero photo download before CSS/JS arrive (phones get the 640px WebP)
     const base = new URL(siteUrl + '/').pathname;
     html = html.replace('</title>', `</title>
-    <link rel="preload" as="image" href="${base}assets/images/slider001.jpg" imagesrcset="${base}assets/images/slider001-640.webp 640w, ${base}assets/images/slider001.webp 972w" imagesizes="100vw" fetchpriority="high" />`);
+    <link rel="preload" as="image" type="image/webp" href="${base}assets/images/hero-spider.webp" imagesrcset="${base}assets/images/hero-spider-640.webp 640w, ${base}assets/images/hero-spider.webp 1020w" imagesizes="100vw" fetchpriority="high" />`);
   }
 
   const scripts = seo.jsonLd
@@ -330,7 +352,7 @@ export function sitemapXml(siteUrl) {
     <image:image>
       <image:loc>${esc(`${siteUrl}/${productSeoImagePath(p)}`)}</image:loc>
       <image:title>${esc(`HART ${p.code} ${decode(p.title)}`)}</image:title>
-      <image:caption>${esc(`${productAlt(p)} – Alfa Industries, Rajkot`)}</image:caption>
+      <image:caption>${esc(`${productAlt(p)} – Alfa Hardware Industries, Rajkot`)}</image:caption>
     </image:image>`;
   const url = (routePath, images = '') => `  <url>
     <loc>${esc(siteUrl + routePath)}</loc>
@@ -340,8 +362,8 @@ export function sitemapXml(siteUrl) {
   const entries = [
     url('/', `
     <image:image>
-      <image:loc>${esc(`${siteUrl}/assets/images/slider001.jpg`)}</image:loc>
-      <image:caption>Structural glazing with HART spider fittings by Alfa Industries, Rajkot</image:caption>
+      <image:loc>${esc(`${siteUrl}/assets/images/share.jpg`)}</image:loc>
+      <image:caption>Alfa Hardware Industries building, Rajkot</image:caption>
     </image:image>`),
     url('/products/'),
     ...categories.map((c) => url(`/products/${c.id}/`, products.filter((p) => p.categoryId === c.id).map(img).join(''))),
@@ -366,18 +388,19 @@ Sitemap: ${siteUrl}/sitemap.xml
 }
 
 export function llmsFullTxt(siteUrl) {
-  return `# HART by Alfa Industries – complete product and plant reference
+  return `# HART by Alfa Hardware Industries – complete product and plant reference
 
-> Alfa Industries (brand HART) is an ISO 9001:2008 certified manufacturer of AISI 316 / 304 stainless steel architectural hardware.
-> Plant: ${COMPANY.addressLines.join(' ')}
-> Contacts: ${COMPANY.contacts.map((c) => `${c.name} ${c.phone}`).join(', ')} · Office ${COMPANY.phone} · ${COMPANY.email}
+> Alfa Hardware Industries (brand HART) makes AISI 316 / 304 stainless steel architectural hardware to ISO 9001:2008 quality standards.
+> Office: ${COMPANY.addressLines.join(' ')}
+> Plant: ${COMPANY.plantLines.join(' ')}
+> Contacts: ${COMPANY.contacts.map((c) => `${c.name} ${c.phone}`).join(', ')} · Office ${COMPANY.phone} · ${COMPANY.salesEmail} · ${COMPANY.email}
 > Website: ${siteUrl}/
 
 ## Industries served
 ${INDUSTRIES.map((i) => `- ${i}`).join('\n')}
 
 ## Plant machinery
-${MACHINES.map((m) => `- **${m.name}** (${m.categoryLabel}): ${m.spec}; ${m.capacity}. ${m.desc} Makes: ${m.outputParts}.`).join('\n')}
+${MACHINES.map((m) => `- ${m.name}: ${m.desc}`).join('\n')}
 
 ## Products (${products.length} item codes)
 ${categories.map((c) => {
@@ -389,7 +412,7 @@ Catalogue PDF: ${c.catalogPdfLocal ? `${siteUrl}/${c.catalogPdfLocal}` : 'n/a'}
 
 ${products.filter((p) => p.categoryId === c.id).map((p) => {
       const s = p.specifications || {};
-      return `- ${p.code} – ${decode(p.title)}${s.Material ? ` | ${s.Material}` : ''}${s.Finish ? ` | Finish: ${s.Finish}` : ''}${s.Tested ? ` | Tested: ${s.Tested}` : ''} | ${siteUrl}${productPath(p)} | Image: ${siteUrl}/${productSeoImagePath(p)}`;
+      return `- ${p.code} – ${decode(p.title)}${s.Material ? ` | ${s.Material}` : ''}${s.Finish ? ` | Finish: ${s.Finish}` : ''}${s.Color ? ` | Color: ${s.Color}` : ''}${s.Tested ? ` | Tested: ${s.Tested}` : ''} | ${siteUrl}${productPath(p)} | Image: ${siteUrl}/${productSeoImagePath(p)}`;
     }).join('\n')}`;
   }).join('\n\n')}
 

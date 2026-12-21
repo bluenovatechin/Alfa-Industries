@@ -8,6 +8,8 @@ import {
 import ProductCard from '../components/ProductCard';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
+import FoldingSystem from '../components/FoldingSystem';
+import { FOLDING_SYSTEM } from '../data/foldingSystem';
 
 const SORTS = {
   catalogue: { label: 'Default', fn: null },
@@ -129,9 +131,16 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
         }
         aside={
           category?.catalogPdfLocal && (
-            <a href={asset(category.catalogPdfLocal)} target="_blank" rel="noreferrer" className="btn btn-outline">
-              <Download size={16} /> Range catalogue (PDF)
-            </a>
+            <div className="page-header-downloads">
+              <a href={asset(category.catalogPdfLocal)} target="_blank" rel="noreferrer" className="btn btn-outline">
+                <Download size={16} /> Range catalogue (PDF)
+              </a>
+              {category.dimensionsPdf && (
+                <a href={asset(category.dimensionsPdf.pdfLocalPath)} target="_blank" rel="noreferrer" className="text-link">
+                  <Download size={15} /> {category.dimensionsPdf.label}
+                </a>
+              )}
+            </div>
           )
         }
       >
@@ -219,7 +228,7 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
 
             <div className="filters-help">
               <strong>Need a custom finish or size?</strong>
-              <p>We manufacture to architect and client specifications.</p>
+              <p>We make customised designs as per your requirement.</p>
               <a href={href('/contact')} className="text-link">Talk to our team</a>
             </div>
           </aside>
@@ -384,7 +393,7 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
                           </td>
                           {!category && <td className="muted td-meta" data-label="Range">{categoryName(p.categoryId)}</td>}
                           <td className="muted td-meta" data-label="Material">{shortMaterial(p) || '—'}</td>
-                          <td className="muted td-meta" data-label="Finish">{p.specifications?.Finish || '—'}</td>
+                          <td className="muted td-meta" data-label="Finish">{p.specifications?.Finish || p.specifications?.Color || '—'}</td>
                           <td className="align-right td-action">
                             <button
                               className={`enquiry-toggle compact ${added ? 'added' : ''}`}
@@ -408,6 +417,8 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
         </div>
         {filtersOpen && <div className="filters-scrim" onClick={() => setFiltersOpen(false)} />}
       </section>
+
+      {category?.id === FOLDING_SYSTEM.categoryId && <FoldingSystem openProduct={openProduct} />}
 
       <CtaBand
         title="Can’t find the exact fitting?"

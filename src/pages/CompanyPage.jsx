@@ -3,10 +3,11 @@ import { Building2, Factory, Home, Globe2, ArrowRight, Cog, Cpu, Wrench, ShieldC
 import { PhoneIcon } from '../components/ContactIcons';
 import { href } from '../lib/router';
 import {
-  COPY, COMPANY, MACHINES, MACHINE_CATEGORIES, PROCESS, asset,
+  COPY, CLOSING_MESSAGE, COMPANY, MACHINES, MACHINE_CATEGORIES, PROCESS, asset,
   TOTAL_PRODUCTS, TOTAL_CATEGORIES
 } from '../data/catalog';
 import PageHeader from '../components/PageHeader';
+import FactoryImage from '../components/FactoryImage';
 import FaqSection from '../components/FaqSection';
 import CtaBand from '../components/CtaBand';
 
@@ -30,7 +31,7 @@ export default function CompanyPage() {
       <PageHeader
         crumbs={[{ label: 'Company' }]}
         eyebrow="About us"
-        title="Alfa Industries, makers of HART architectural hardware"
+        title="Alfa Hardware Industries, makers of HART architectural hardware"
         lead="An ISO 9001:2008 certified Rajkot manufacturer of high-precision AISI 316 / 304 stainless steel fittings for glass facades, canopies, doors and interior systems."
       />
 
@@ -45,14 +46,14 @@ export default function CompanyPage() {
           </div>
 
           <aside className="fact-card">
-            <img src={asset('assets/images/logo.png')} alt="HART – for life time steel" className="fact-logo" />
+            <img src={asset('assets/images/hart-logo.png')} alt="HART – for life time steel" className="fact-logo" />
             <dl className="fact-list">
               <div><dt>Brand</dt><dd>HART</dd></div>
               <div><dt>Certification</dt><dd>{COMPANY.certification}</dd></div>
               <div><dt>Materials</dt><dd>AISI 316 &amp; 304 stainless steel</dd></div>
               <div><dt>Portfolio</dt><dd>{TOTAL_PRODUCTS} products · {TOTAL_CATEGORIES} ranges</dd></div>
               <div><dt>Production</dt><dd>100% in-house</dd></div>
-              <div><dt>Plant location</dt><dd>Shapar (Veraval), Rajkot, Gujarat</dd></div>
+              <div><dt>Plant location</dt><dd>Daliya, Rajkot, Gujarat</dd></div>
               <div><dt>Export &amp; OEM</dt><dd>Worldwide delivery &amp; custom tooling</dd></div>
             </dl>
           </aside>
@@ -89,6 +90,8 @@ export default function CompanyPage() {
               <p className="section-lead">{COPY.infrastructure}</p>
             </div>
           </div>
+
+          <FactoryImage lazy />
 
           {/* Machine Category Filter Tabs */}
           <div className="machine-cat-filters">
@@ -134,7 +137,7 @@ export default function CompanyPage() {
               <span className="custom-oem-tag">Bespoke Architectural Engineering</span>
               <h3>Need Custom Machining, Non-Standard Spiders, or OEM Hardware?</h3>
               <p>
-                With 4-Axis VMC milling, multi-axis CNC turning, and precision press tooling under one roof, Alfa Industries designs and fabricates customized architectural hardware based on CAD drawings and project-specific glass engineering requirements.
+                With 4-Axis VMC milling, multi-axis CNC turning, and precision press tooling under one roof, Alfa Hardware Industries designs and fabricates customized architectural hardware based on CAD drawings and project-specific glass engineering requirements.
               </p>
             </div>
             <div className="custom-oem-action">
@@ -191,9 +194,17 @@ export default function CompanyPage() {
       {/* Structured SEO / ACO FAQ Section */}
       <FaqSection
         defaultCategory="all"
-        title="Frequently asked questions about Alfa Industries &amp; the plant"
+        title="Frequently asked questions about Alfa Hardware Industries &amp; the plant"
         lead="Key details on factory infrastructure in Rajkot, machine capabilities, AISI 316 vs 304 material grades, and quotation procedures."
       />
+
+      <section className="section section-tint">
+        <div className="container closing-message">
+          {CLOSING_MESSAGE.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+      </section>
 
       <CtaBand />
     </>

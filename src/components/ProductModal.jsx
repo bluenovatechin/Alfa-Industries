@@ -3,6 +3,7 @@ import { X, Check, Plus, Download, Send, ChevronLeft, ChevronRight, Link2, Shiel
 import { AlfaHardwareAPI } from '../data/alfaData';
 import { href } from '../lib/router';
 import { decode, productPath, productImage, productAlt, onImageError, categoryName, asset } from '../data/catalog';
+import ProductGallery from './ProductGallery';
 
 export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, onToggleEnquiry }) {
   const closeRef = useRef(null);
@@ -42,6 +43,22 @@ export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, 
   const extra = (product.subtitles || []).slice(1).map(decode);
   const title = decode(product.title);
   const related = siblings.filter((p) => p.code !== product.code).slice(Math.max(0, index - 2), Math.max(0, index - 2) + 4);
+
+  const { drawingLocal, details = [] } = product.images;
+  const gallery = [
+    {
+      src: productImage(product), thumb: productImage(product, 'thumb'), alt: productAlt(product),
+      label: 'Product photo', note: 'Product photo', onError: onImageError(product)
+    },
+    ...details.map((d) => ({
+      src: asset(d.fullLocal), thumb: asset(d.thumbnailLocal), alt: `HART ${product.code}: ${d.label}`,
+      label: d.label, note: d.label
+    })),
+    ...(drawingLocal ? [{
+      src: asset(drawingLocal), thumb: asset(drawingLocal), alt: `HART ${product.code} design drawing with dimensions`,
+      label: 'Design drawing', note: 'Design drawing (mm)', fullSize: true
+    }] : [])
+  ];
 
   const copyLink = async () => {
     try {
@@ -87,8 +104,21 @@ export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, 
 
         <div className="product-modal-grid">
           <div className="product-modal-media">
-            <img src={productImage(product)} alt={productAlt(product)} title={`HART ${product.code} ${title}`} onError={onImageError(product)} />
-            <p className="media-note">Refer to the range catalogue for complete technical drawings.</p>
+            {gallery.length > 1 ? (
+              <ProductGallery
+                key={product.code}
+                images={gallery}
+              />
+            ) : (
+              <>
+                <img src={productImage(product)} alt={productAlt(product)} title={`HART ${product.code} ${title}`} onError={onImageError(product)} />
+                <p className="media-note">
+                  {product.images.fullOnline
+                    ? 'Refer to the range catalogue for complete technical drawings.'
+                    : 'Contact us for the dimensions of this item.'}
+                </p>
+              </>
+            )}
           </div>
 
           <div className="product-modal-info">
@@ -118,9 +148,18 @@ export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, 
               <p className="muted">Specifications are listed in the {category?.name} catalogue.</p>
             )}
 
+            {product.features && (
+              <>
+                <h2 className="spec-heading">Features</h2>
+                <ul className="feature-list">
+                  {product.features.map((f) => <li key={f}>{f}</li>)}
+                </ul>
+              </>
+            )}
+
             <div className="assurance">
               <ShieldCheck size={16} />
-              Manufactured in-house to ISO 9001:2008 quality procedures
+              Manufactured in-house to ISO 9001:2008 quality standards
             </div>
 
             <div className="product-modal-actions">

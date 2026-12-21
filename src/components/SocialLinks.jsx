@@ -39,7 +39,7 @@ export default function SocialLinks({ className = 'social-links', showLabels = f
     <ul className={className}>
       {SOCIAL_LINKS.map((s) => (
         <li key={s.id}>
-          <a href={s.url} target="_blank" rel="noreferrer" aria-label={`Alfa Industries on ${s.label}`}>
+          <a href={s.url} target="_blank" rel="noreferrer" aria-label={`Alfa Hardware Industries on ${s.label}`}>
             <SocialIcon id={s.id} />
             {showLabels && (
               <span>

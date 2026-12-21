@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { HelpCircle, ChevronDown, CheckCircle2, Search } from 'lucide-react';
 import { FAQS } from '../data/catalog';
 
-export default function FaqSection({ defaultCategory = 'all', title = 'Frequently asked questions', lead = 'Everything you need to know about Alfa Industries, HART architectural hardware, in-house machinery, and custom fabrication.' }) {
+export default function FaqSection({ defaultCategory = 'all', title = 'Frequently asked questions', lead = 'Everything you need to know about Alfa Hardware Industries, HART architectural hardware, in-house machinery, and custom fabrication.' }) {
   const [selectedCat, setSelectedCat] = useState(defaultCategory);
   const [openIndexes, setOpenIndexes] = useState(new Set([0])); // First item open by default
   const [searchTerm, setSearchTerm] = useState('');

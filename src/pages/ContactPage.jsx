@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MapPin, CheckCircle2, Navigation, ClipboardList, ArrowLeft, RotateCcw } from 'lucide-react';
+import { MapPin, Factory, CheckCircle2, Navigation, ClipboardList, ArrowLeft, RotateCcw } from 'lucide-react';
 import { PhoneIcon, MailIcon, WhatsAppIcon } from '../components/ContactIcons';
 import { href, navigate, replaceQuery } from '../lib/router';
 import { itemsToLines, whatsappHref } from '../lib/enquiry';
@@ -59,7 +59,7 @@ export default function ContactPage({ route, enquiryItems, onSetQty, onRemoveIte
 
   const buildBody = () =>
     [
-      `Hello Alfa Industries, I have an enquiry from your website.`,
+      `Hello Alfa Hardware Industries, I have an enquiry from your website.`,
       '',
       `Name: ${form.name}`,
       form.company && `Company: ${form.company}`,
@@ -219,16 +219,23 @@ export default function ContactPage({ route, enquiryItems, onSetQty, onRemoveIte
 
           <aside className="contact-aside">
             <div className="contact-card">
-              <h2 className="contact-card-title">Alfa Industries</h2>
+              <h2 className="contact-card-title">Alfa Hardware Industries</h2>
               <ul className="contact-list">
                 <li>
                   <MapPin size={18} />
                   <div>
-                    <span className="contact-label">Plant & office</span>
+                    <span className="contact-label">Office</span>
                     {COMPANY.addressLines.map((l) => <span key={l} className="block">{l}</span>)}
                     <a href={COMPANY.mapsUrl} target="_blank" rel="noreferrer" className="text-link">
                       <Navigation size={14} /> Get directions
                     </a>
+                  </div>
+                </li>
+                <li>
+                  <Factory size={18} />
+                  <div>
+                    <span className="contact-label">Manufacturing plant</span>
+                    {COMPANY.plantLines.map((l) => <span key={l} className="block">{l}</span>)}
                   </div>
                 </li>
                 <li>
@@ -242,7 +249,8 @@ export default function ContactPage({ route, enquiryItems, onSetQty, onRemoveIte
                   <MailIcon size={18} />
                   <div>
                     <span className="contact-label">Email</span>
-                    <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                    <a href={`mailto:${COMPANY.salesEmail}`} className="block">{COMPANY.salesEmail}</a>
+                    <a href={`mailto:${COMPANY.email}`} className="block">{COMPANY.email}</a>
                   </div>
                 </li>
               </ul>
@@ -262,7 +270,7 @@ export default function ContactPage({ route, enquiryItems, onSetQty, onRemoveIte
               </ul>
             </div>
 
-            <a href={whatsappHref('Hello Alfa Industries, I have an enquiry about HART hardware.')} target="_blank" rel="noreferrer" className="whatsapp-card">
+            <a href={whatsappHref('Hello Alfa Hardware Industries, I have an enquiry about HART hardware.')} target="_blank" rel="noreferrer" className="whatsapp-card">
               <WhatsAppIcon size={22} />
               <span>
                 <strong>Chat on WhatsApp</strong>

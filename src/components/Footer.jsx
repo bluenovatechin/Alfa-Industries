@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, ArrowUpRight } from 'lucide-react';
+import { MapPin, Factory, ArrowUpRight } from 'lucide-react';
 import { PhoneIcon, MailIcon } from './ContactIcons';
 import { href } from '../lib/router';
 import { COMPANY, getCategories } from '../data/catalog';
@@ -19,7 +19,7 @@ export default function Footer() {
               Manufacturer of HART architectural hardware in AISI 316 and 304 stainless steel: spider and patch
               fittings, glass connectors, handles, sliding systems and floor springs.
             </p>
-            <div className="footer-cert">{COMPANY.certification} certified</div>
+            <div className="footer-cert">{COMPANY.certification} company</div>
             <SocialLinks />
           </div>
 
@@ -49,7 +49,13 @@ export default function Footer() {
               <li>
                 <MapPin size={16} />
                 <a href={COMPANY.mapsUrl} target="_blank" rel="noreferrer">
-                  {COMPANY.addressLines.join(' ')}
+                  Office: {COMPANY.addressLines.join(' ')}
+                </a>
+              </li>
+              <li>
+                <Factory size={16} />
+                <a href={COMPANY.plantMapsUrl} target="_blank" rel="noreferrer">
+                  Plant: {COMPANY.plantLines.join(' ')}
                 </a>
               </li>
               <li>
@@ -66,6 +72,10 @@ export default function Footer() {
               ))}
               <li>
                 <MailIcon size={16} />
+                <a href={`mailto:${COMPANY.salesEmail}`}>{COMPANY.salesEmail}</a>
+              </li>
+              <li>
+                <MailIcon size={16} />
                 <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
               </li>
             </ul>
@@ -73,7 +83,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Alfa Industries, Rajkot, Gujarat. HART is a brand of Alfa Industries.</span>
+          <span>© {new Date().getFullYear()} Alfa Hardware Industries, Rajkot, Gujarat. HART is our brand.</span>
           <a href={href('/contact')} className="footer-bottom-link">
             Become a dealer <ArrowUpRight size={14} />
           </a>

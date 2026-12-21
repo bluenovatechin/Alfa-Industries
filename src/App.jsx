@@ -46,10 +46,13 @@ export default function App() {
     }
   }, [enquiry]);
 
-  // Scroll to top when the page (not the query) changes
+  // Start each new page at the top, at once: the site-wide smooth scrolling would
+  // show the lower part of the page first. Opening or closing a product keeps the
+  // same range page behind it, so the visitor's place in the list is left alone.
+  const pageKey = route.segments.slice(0, 2).join('/');
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [route.path]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pageKey]);
 
   const productSegmentCode = (route.segments[0] === 'products' && route.segments[1] && route.segments[2])
     ? route.segments[2]
@@ -66,7 +69,7 @@ export default function App() {
   useEffect(() => {
     const siteUrl = window.location.origin + BASE_PATH;
     const seo = routeSeo(route.segments, route.query, siteUrl);
-    const title = seo ? seo.title : 'Page not found | HART by Alfa Industries';
+    const title = seo ? seo.title : 'Page not found | HART by Alfa Hardware Industries';
     const description = seo?.description || '';
     const canonical = seo ? siteUrl + seo.path : '';
     const image = seo?.image ? `${siteUrl}/${seo.image}` : '';
@@ -118,6 +121,11 @@ export default function App() {
     setToast({ message, action });
     toastTimer.current = setTimeout(() => setToast(null), 3500);
   }, []);
+
+  // The message would cover the buttons at the bottom of the enquiry list
+  useEffect(() => {
+    if (isQuoteDrawerOpen) setToast(null);
+  }, [isQuoteDrawerOpen]);
 
   const openProduct = useCallback(
     (code) => {

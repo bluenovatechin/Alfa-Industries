@@ -1,12 +1,12 @@
 import React from 'react';
 import { Plus, Check } from 'lucide-react';
 import { href } from '../lib/router';
-import { decode, productPath, productImage, productAlt, onImageError, shortMaterial, categoryName } from '../data/catalog';
+import { decode, productPath, productImage, productSrcSet, productAlt, onImageError, shortMaterial, categoryName } from '../data/catalog';
 
 export default function ProductCard({ product, onOpen, inEnquiry, onToggleEnquiry, showCategory = false }) {
   const specs = product.specifications || {};
   const material = shortMaterial(product);
-  const finish = specs.Finish;
+  const finish = specs.Finish || specs.Color;
   const title = decode(product.title);
   const productUrl = href(productPath(product));
 
@@ -26,7 +26,7 @@ export default function ProductCard({ product, onOpen, inEnquiry, onToggleEnquir
       >
         <img
           src={productImage(product)}
-          srcSet={`${productImage(product, 'thumb')} 450w, ${productImage(product)} 800w`}
+          srcSet={productSrcSet(product)}
           sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw"
           alt={productAlt(product)}
           loading="lazy"
@@ -56,7 +56,7 @@ export default function ProductCard({ product, onOpen, inEnquiry, onToggleEnquir
           )}
           {finish && (
             <div>
-              <dt>Finish</dt>
+              <dt>{specs.Finish ? 'Finish' : 'Color'}</dt>
               <dd>{finish}</dd>
             </div>
           )}

@@ -9,7 +9,7 @@ import { COMPANY, getCategories, productImage, TOTAL_PRODUCTS } from '../data/ca
 
 const LINKS = [
   { id: 'company', label: 'Company', icon: Building2, hint: 'About us, factory & machinery' },
-  { id: 'quality', label: 'Quality', icon: ShieldCheck, hint: 'ISO 9001 certification & testing' },
+  { id: 'quality', label: 'Quality', icon: ShieldCheck, hint: 'Quality standards & testing' },
   { id: 'contact', label: 'Contact', icon: MessageSquareText, hint: 'Request a quote, address & phone' }
 ];
 
@@ -17,12 +17,16 @@ export function BrandMark({ inverted = false }) {
   return (
     <span className={`brand ${inverted ? 'brand-inverted' : ''}`}>
       <span className="brand-logo">
-        <img src={`${import.meta.env.BASE_URL}assets/images/logo.png`} alt="HART" width="170" height="73" />
+        <img src={`${import.meta.env.BASE_URL}assets/images/hart-logo.png`} alt="HART" width="170" height="73" />
       </span>
       <span className="brand-divider" aria-hidden="true" />
       <span className="brand-company">
-        Alfa Industries
-        <small>Architectural Hardware</small>
+        <img
+          src={`${import.meta.env.BASE_URL}assets/images/${inverted ? 'alfa-logo-on-dark.svg' : 'alfa-logo.svg'}`}
+          alt="Alfa Hardware Industries"
+          width="1980"
+          height="632"
+        />
       </span>
     </span>
   );
@@ -101,7 +105,7 @@ export default function Navbar({ page, activeCategory, onOpenSearch, enquiryCoun
 
       <nav className="navbar" aria-label="Main">
         <div className="container nav-inner" ref={megaRef}>
-          <a href={href('/')} className="brand-link" aria-label="Alfa Industries home">
+          <a href={href('/')} className="brand-link" aria-label="Alfa Hardware Industries home">
             <BrandMark />
           </a>
 
@@ -318,7 +322,7 @@ export default function Navbar({ page, activeCategory, onOpenSearch, enquiryCoun
                   <PhoneIcon size={16} /> Call us
                 </a>
                 <a
-                  href={whatsappHref('Hello Alfa Industries, I have an enquiry about HART hardware.')}
+                  href={whatsappHref('Hello Alfa Hardware Industries, I have an enquiry about HART hardware.')}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-outline mnav-whatsapp"

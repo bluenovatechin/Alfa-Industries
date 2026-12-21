@@ -10,8 +10,8 @@ import {
   productSeoImagePath, productAlt, productDescription, categoryName
 } from '../data/catalog';
 
-const BRAND = 'HART by Alfa Industries';
-const DEFAULT_IMAGE = 'assets/images/slider001.jpg';
+const DEFAULT_IMAGE = 'assets/images/share.jpg';
+const SHARE_ALT = 'Alfa Hardware Industries, makers of HART architectural hardware, Rajkot';
 
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 
@@ -38,9 +38,9 @@ export function imageObject(siteUrl, product) {
     url: `${siteUrl}/${path}`,
     name: `HART ${product.code} ${decode(product.title)}`,
     caption: productAlt(product),
-    creditText: 'Alfa Industries (HART)',
-    creator: { '@type': 'Organization', name: 'Alfa Industries' },
-    copyrightNotice: '© Alfa Industries, Rajkot'
+    creditText: 'Alfa Hardware Industries (HART)',
+    creator: { '@type': 'Organization', name: 'Alfa Hardware Industries' },
+    copyrightNotice: '© Alfa Hardware Industries, Rajkot'
   };
 }
 
@@ -85,11 +85,11 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
   });
 
   if (page === '') {
-    const title = 'HART Stainless Steel Architectural Hardware Manufacturer | Alfa Industries, Rajkot';
-    const description = `Alfa Industries, Shapar (Veraval), Rajkot makes ${AlfaHardwareAPI.getAllProducts().length} HART architectural hardware fittings in SS 316 / 304: glass spider fittings, patch fittings, glass connectors, door handles, sliding systems and floor springs. ISO 9001:2008.`;
+    const title = 'HART Stainless Steel Architectural Hardware | Alfa Hardware Industries, Rajkot';
+    const description = `Alfa Hardware Industries, Rajkot makes ${AlfaHardwareAPI.getAllProducts().length} HART architectural hardware fittings in SS 316 / 304: glass spider fittings, patch fittings, glass connectors, door handles, sliding systems and floor springs. ISO 9001:2008.`;
     return {
       title, description, path: '/', image: DEFAULT_IMAGE,
-      imageAlt: 'Structural glazing with HART stainless steel spider fittings by Alfa Industries',
+      imageAlt: SHARE_ALT,
       jsonLd: [webPage('WebPage', '/', title, description, {
         primaryImageOfPage: { '@type': 'ImageObject', url: `${siteUrl}/${DEFAULT_IMAGE}` },
         mainEntity: {
@@ -113,7 +113,7 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
       const description = clip(productDescription(product), 300);
       const specs = product.specifications || {};
       return {
-        title: clip(`${name}${specs.Material ? ' – ' + specs.Material.replace(/stainless steel/i, 'SS').replace(/\s*grade/i, '') : ''} | Alfa Industries`, 95),
+        title: clip(`${name}${specs.Material ? ' – ' + specs.Material.replace(/stainless steel/i, 'SS').replace(/\s*grade/i, '') : ''} | Alfa Hardware Industries`, 95),
         description: clip(description, 160),
         path,
         image: productSeoImagePath(product) || DEFAULT_IMAGE,
@@ -162,13 +162,13 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
       const meta = CATEGORY_META[cat.id] || {};
       const items = AlfaHardwareAPI.getProductsByCategory(cat.id);
       const path = `/products/${cat.id}/`;
-      const title = `${meta.seoTitle || cat.name} | HART – Alfa Industries, Rajkot`;
+      const title = `${meta.seoTitle || cat.name} | HART – Alfa Hardware Industries, Rajkot`;
       const codes = items.slice(0, 6).map((p) => p.code).join(', ');
-      const description = clip(`${items.length} HART ${meta.short || cat.name} (${codes}…) in SS 316 / 304 by Alfa Industries, Rajkot. ${meta.description || ''}`, 160);
+      const description = clip(`${items.length} HART ${meta.short || cat.name} (${codes}…) by Alfa Hardware Industries, Rajkot. ${meta.description || ''}`, 160);
       return {
         title, description, path,
         image: items[0] ? productSeoImagePath(items[0]) : DEFAULT_IMAGE,
-        imageAlt: `HART ${meta.short || cat.name} by Alfa Industries`,
+        imageAlt: `HART ${meta.short || cat.name} by Alfa Hardware Industries`,
         jsonLd: [
           webPage('CollectionPage', path, title, description, {
             mainEntity: {
@@ -189,11 +189,11 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
 
     if (segments.length > 1) return null;
     const total = AlfaHardwareAPI.getAllProducts().length;
-    const title = `Architectural Hardware Catalogue – ${total} HART Products | Alfa Industries`;
+    const title = `Architectural Hardware Catalogue – ${total} HART Products | Alfa Hardware Industries`;
     const description = `Complete HART catalogue: ${total} stainless steel architectural hardware products in ${categories.length} ranges – spider, canopy and patch fittings, glass connectors, glass door and mortise handles, sliding systems, floor springs.`;
     return {
       title, description, path: '/products/', image: DEFAULT_IMAGE,
-      imageAlt: 'HART architectural hardware catalogue',
+      imageAlt: SHARE_ALT,
       jsonLd: [
         webPage('CollectionPage', '/products/', title, description, {
           mainEntity: {
@@ -209,14 +209,13 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
   }
 
   if (page === 'company' && segments.length === 1) {
-    const title = 'About Alfa Industries – Plant & Machinery in Shapar, Rajkot | HART';
-    const description = 'Alfa Industries, Shapar (Veraval), Rajkot: in-house HART hardware plant with 4-axis VMC, CNC turning, 200T hydraulic press, bending, power press, grinding, mirror buffing and TIG welding.';
+    const title = 'About Alfa Hardware Industries – Plant & Machinery, Rajkot | HART';
+    const description = 'Alfa Hardware Industries, Rajkot makes HART hardware in-house with VMC, CNC, lathe, hydraulic press, power press, bending, TIG welding, grinding and buffing machines.';
     return {
       title, description, path: '/company/', image: DEFAULT_IMAGE,
-      imageAlt: 'Alfa Industries plant, Shapar (Veraval), Rajkot',
+      imageAlt: SHARE_ALT,
       jsonLd: [
         webPage('AboutPage', '/company/', title, description, {
-          mentions: MACHINES.map((m) => ({ '@type': 'Thing', name: m.name, description: `${m.spec}. ${m.capacity}. ${m.desc}` })),
           keywords: [...INDUSTRIES, ...MACHINES.map((m) => m.name)].join(', ')
         }),
         breadcrumbs(siteUrl, [{ name: 'Company', path: '/company/' }]),
@@ -226,19 +225,19 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
   }
 
   if (page === 'quality' && segments.length === 1) {
-    const title = 'Quality & Testing – ISO 9001:2008 Certified | HART by Alfa Industries';
-    const description = 'HART hardware is made under one roof to ISO 9001:2008: spectrometer-tested SS 316 / 304, tensile load checks, salt spray tests and 5,00,000-cycle floor spring endurance testing.';
+    const title = 'Quality – ISO 9001:2008 Standards | HART by Alfa Hardware Industries';
+    const description = 'HART hardware is made in-house to ISO 9001:2008 standards, from raw material tested on physical and chemical parameters. Floor spring and door closer tested to 5,00,000 cycles.';
     return {
-      title, description, path: '/quality/', image: DEFAULT_IMAGE, imageAlt: BRAND,
+      title, description, path: '/quality/', image: DEFAULT_IMAGE, imageAlt: SHARE_ALT,
       jsonLd: [webPage('WebPage', '/quality/', title, description), breadcrumbs(siteUrl, [{ name: 'Quality', path: '/quality/' }])]
     };
   }
 
   if (page === 'contact' && segments.length === 1) {
-    const title = 'Contact Alfa Industries – Shapar (Veraval), Rajkot, Gujarat | HART';
-    const description = `Contact Alfa Industries for HART architectural hardware quotations: ${COMPANY.addressLines.join(' ')} Phone ${COMPANY.contacts.map((c) => c.phone).join(' / ')}, ${COMPANY.email}.`;
+    const title = 'Contact Alfa Hardware Industries – Rajkot, Gujarat | HART';
+    const description = `Contact Alfa Hardware Industries for HART architectural hardware quotations: ${COMPANY.addressLines.join(' ')} Phone ${COMPANY.contacts.map((c) => c.phone).join(' / ')}, ${COMPANY.salesEmail}.`;
     return {
-      title, description: clip(description, 160), path: '/contact/', image: DEFAULT_IMAGE, imageAlt: BRAND,
+      title, description: clip(description, 160), path: '/contact/', image: DEFAULT_IMAGE, imageAlt: SHARE_ALT,
       jsonLd: [webPage('ContactPage', '/contact/', title, description), breadcrumbs(siteUrl, [{ name: 'Contact', path: '/contact/' }])]
     };
   }

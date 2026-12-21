@@ -39,6 +39,7 @@
   --r-xs: 4px;
   --r-sm: 6px;
   --r: 8px;
+  --r-md: 10px;
   --r-lg: 12px;
   --r-xl: 16px;
   --r-full: 9999px;
@@ -6671,5 +6672,719 @@ textarea {
     padding: 0 14px;
     font-size: 0.875rem;
     width: 100%;
+  }
+}
+
+/* ---------- Product image gallery ---------- */
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Same frame as a product with a single picture */
+.gallery-stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.product-modal-media .gallery-slide img {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.product-modal-media .gallery-slide img.is-drawing {
+  padding: 12px;
+}
+
+.product-modal-media .gallery img:hover {
+  transform: none;
+}
+
+.gallery-nav {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.gallery-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gallery-thumbs {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.gallery-thumb {
+  width: 76px;
+  height: 58px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 150ms;
+}
+
+.gallery-thumb:hover {
+  border-color: var(--text-3);
+}
+
+.gallery-thumb.active {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand);
+}
+
+.product-modal-media .gallery-thumb img {
+  height: 100%;
+  aspect-ratio: auto;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The drawing is on the right half of the picture */
+.product-modal-media .gallery-thumb img.is-drawing {
+  padding: 0;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.gallery .media-note {
+  line-height: 1.4;
+}
+
+.gallery-full {
+  display: block;
+  width: fit-content;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.gallery-full:hover {
+  text-decoration: underline;
+}
+
+/* ---------- ISO certificate (Quality page) ---------- */
+
+.certificate-frame {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.certificate-frame img {
+  width: 100%;
+  height: auto;
+}
+
+/* A4 portrait, the shape of a certificate */
+.certificate-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 210 / 297;
+  padding: 24px;
+  border: 2px dashed var(--line-2);
+  background: var(--bg-tint);
+  box-shadow: none;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.certificate-empty svg {
+  margin-bottom: 10px;
+  color: var(--brand);
+}
+
+.certificate-empty strong {
+  font-size: 1.1875rem;
+  color: var(--ink);
+}
+
+/* ---------- Machine and question filters on desktop ---------- */
+
+/* Same buttons as on phones and tablets */
+@media (min-width: 1025px) {
+  .machine-cat-filters .range-chip,
+  .faq-categories .range-chip {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-2);
+    white-space: nowrap;
+    transition: border-color 150ms, color 150ms;
+  }
+
+  .machine-cat-filters .range-chip:hover,
+  .faq-categories .range-chip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .machine-cat-filters .range-chip.active,
+  .faq-categories .range-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+}
+
+/* ---------- Logo and factory photo ---------- */
+
+/* ALFA logo sits in the space the company name used, so the menu keeps its position */
+.brand-company {
+  min-width: 152px;
+}
+
+.brand-company img {
+  width: 103px;
+  height: 33px;
+}
+
+.factory-image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 32px;
+  border-radius: var(--r-lg);
+}
+
+/* ---------- Feature list, glass folding system, closing message ---------- */
+
+.gallery-foot-many {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gallery-foot-many .gallery-thumbs {
+  width: 100%;
+}
+
+.gallery-foot-many .gallery-thumb {
+  flex: 0 1 76px;
+  min-width: 0;
+}
+
+.product-modal-media {
+  min-width: 0;
+}
+
+.feature-list {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.feature-list li::marker {
+  color: var(--brand);
+}
+
+.folding-drawings {
+  display: grid;
+  gap: 16px;
+}
+
+.folding-stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.folding-drawings figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+
+.folding-drawings svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+}
+
+.folding-drawings svg text {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.folding-drawings figcaption {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+
+.folding-drawings svg .fd-on-glass {
+  paint-order: stroke;
+  stroke: #d8eef0;
+  stroke-width: 5px;
+}
+
+@media (max-width: 520px) {
+  .folding-drawings figure {
+    padding: 10px;
+  }
+
+  .folding-drawings svg text {
+    font-size: 13.5px;
+  }
+}
+
+.fd-wall {
+  fill: #98a1ac;
+}
+
+.fd-metal {
+  fill: var(--line-2);
+  stroke: #7c8794;
+  stroke-width: 0.75;
+}
+
+.fd-glass {
+  fill: #d8eef0;
+}
+
+.fd-gap,
+.fd-dim {
+  fill: none;
+  stroke: #7c8794;
+  stroke-width: 1;
+}
+
+.fd-plan-edge,
+.fd-plan {
+  fill: none;
+  stroke: #7c8794;
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.fd-plan {
+  stroke: #d8eef0;
+  stroke-width: 5.5;
+}
+
+.folding-data {
+  display: grid;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.folding-heading {
+  margin-bottom: 12px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.folding-heading-next {
+  margin-top: 28px;
+}
+
+.folding-note {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.folding-data .spec-table {
+  background: #fff;
+}
+
+.folding-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.folding-table th,
+.folding-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.folding-table th {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.folding-table td {
+  font-weight: 600;
+}
+
+.folding-parts {
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.folding-parts a {
+  display: block;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.folding-parts a:hover {
+  color: var(--brand);
+}
+
+.folding-parts .code {
+  display: block;
+  width: fit-content;
+  margin-bottom: 4px;
+  color: var(--brand);
+}
+
+@media (min-width: 768px) {
+  .folding-drawings {
+    grid-template-columns: 1.55fr 1fr;
+  }
+
+  .folding-data {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1025px) {
+  .folding-data {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+}
+
+.closing-message p {
+  max-width: 68ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.closing-message p + p {
+  margin-top: 16px;
+}
+
+/* ---------- Catalogue downloads ---------- */
+
+.catalogue-main-link {
+  margin-top: 20px;
+}
+
+.catalogue-detail {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+
+.catalogue-choose {
+  margin-bottom: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.page-header-downloads {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* =====================================================================
+   Phone and tablet corrections
+   ===================================================================== */
+
+.code {
+  width: fit-content;
+  max-width: 100%;
+}
+
+input {
+  text-overflow: ellipsis;
+}
+
+.product-card-meta .code,
+.toast-action {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.section-head > .text-link,
+.page-header-downloads .text-link {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sector > svg,
+.sector > .test-standard {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.sector > .test-standard {
+  margin-left: 6px;
+}
+
+.not-found .empty-actions {
+  margin-top: 24px;
+}
+
+/* The code column keeps the same cell box as the other columns */
+@media (min-width: 641px) {
+  .product-table td.code {
+    display: table-cell;
+    width: auto;
+    max-width: none;
+    padding: 10px 16px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: none;
+  }
+
+  .product-table tr:last-child td.code {
+    border-bottom: 0;
+  }
+}
+
+/* Item grids without a gap at the end: 9 ranges in 3 columns, 8 products in 4 or 2 */
+@media (min-width: 768px) and (max-width: 960px) {
+  .range-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1100px) {
+  .product-grid:not(.product-grid-3) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  /* No room for the full range name beside the code */
+  .product-grid:not(.product-grid-3) .product-card-cat {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .product-grid:not(.product-grid-3) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  /* The logo file has empty space below it; this centres the visible part */
+  .nav-inner .brand-link {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-inner .brand-logo img {
+    transform: translateY(4px);
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .process li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .process h3,
+  .sector h3,
+  .pillar h3,
+  .range-name,
+  .range-row strong,
+  .machine-name,
+  .custom-oem-content h3 {
+    line-height: 1.3;
+  }
+
+  .fact-list {
+    margin-bottom: 0;
+  }
+
+  .fact-list > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .faq-cat-tag,
+  .parts-label,
+  .machine-badge,
+  .product-card-cat {
+    font-size: 0.75rem;
+  }
+
+  /* Larger touch area around text links; their look stays the same */
+  .text-link,
+  .team-phone,
+  .person-phone,
+  .contact-list a,
+  .footer-contact a,
+  .footer-bottom-link {
+    position: relative;
+  }
+
+  .text-link::after,
+  .team-phone::after,
+  .person-phone::after,
+  .footer-bottom-link::after {
+    content: '';
+    position: absolute;
+    inset: -9px 0;
+  }
+
+  .contact-list a::after,
+  .footer-contact a::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+}
+
+/* Product window: position on the left, buttons on the right */
+@media (max-width: 860px) {
+  .modal-topbar-actions {
+    flex: 1;
+  }
+
+  .modal-position {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-credentials-glass strong,
+  .hero-credentials-glass span {
+    display: block;
+  }
+
+  .hero-credentials-glass span {
+    margin-top: 2px;
+  }
+
+  .range-chip,
+  .machine-cat-filters .range-chip,
+  .faq-categories .range-chip {
+    display: inline-flex;
+    align-items: center;
+    height: auto;
+    min-height: 36px;
+  }
+
+  .icon-btn-sm {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .footer-contact li {
+    align-items: flex-start;
+    min-height: 0;
+    margin: 0;
+    padding: 7px 0;
+    line-height: 1.5;
+  }
+
+  .footer-contact svg {
+    margin-top: 3px;
+  }
+
+  .footer-links a {
+    padding: 6px 0;
+    line-height: 1.35;
+  }
+
+  .related {
+    padding: 0 16px 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .faq-q-text {
+    padding-right: 20px;
+  }
+
+  .faq-chevron.rotated {
+    transform: translateY(-50%) rotate(180deg);
+  }
+}
+
+/* Smallest phones */
+@media (max-width: 359px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-eyebrow-animated {
+    letter-spacing: 0.05em;
+  }
+
+  .product-card .enquiry-toggle {
+    padding: 0 4px;
+    white-space: nowrap;
   }
 }

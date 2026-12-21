@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, FlaskConical, Wrench, Handshake, Target, Compass, Eye, ArrowRight, CheckCircle2, Award, Gauge } from 'lucide-react';
 import { href } from '../lib/router';
-import { COPY, getProduct } from '../data/catalog';
+import { COMPANY, COPY, asset, getProduct } from '../data/catalog';
 import PageHeader from '../components/PageHeader';
 import FaqSection from '../components/FaqSection';
 import CtaBand from '../components/CtaBand';
@@ -101,12 +101,34 @@ export default function QualityPage() {
             {DETAILED_TESTS.map((t) => (
               <div key={t.title} className="sector">
                 <Gauge size={22} />
-                <span className="machine-num" style={{ marginTop: '8px' }}>{t.standard}</span>
+                <span className="machine-num test-standard">{t.standard}</span>
                 <h3>{t.title}</h3>
                 <p>{t.desc}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ISO certificate: a marked blank space until COMPANY.certificateImage is set */}
+      <section className="section" id="certificate">
+        <div className="container quality-intro">
+          <div className="prose">
+            <div className="eyebrow">Certificate</div>
+            <h2 className="section-title">Our ISO certificate</h2>
+            <p>All of our products are manufactured under one roof following {COMPANY.certification} quality standards.</p>
+          </div>
+          {COMPANY.certificateImage ? (
+            <a href={asset(COMPANY.certificateImage)} target="_blank" rel="noreferrer" className="certificate-frame">
+              <img src={asset(COMPANY.certificateImage)} alt="ISO certificate of Alfa Hardware Industries" loading="lazy" />
+            </a>
+          ) : (
+            <div className="certificate-frame certificate-empty">
+              <Award size={36} />
+              <strong>ISO certificate</strong>
+              <span>will be placed here</span>
+            </div>
+          )}
         </div>
       </section>
 
