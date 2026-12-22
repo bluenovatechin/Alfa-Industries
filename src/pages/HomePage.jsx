@@ -240,6 +240,11 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
                         <a href={href(s.ctaHref)} className="btn btn-light btn-lg">
                           {s.ctaLabel} <ArrowRight size={17} />
                         </a>
+                        {s.moreHref && (
+                          <a href={href(s.moreHref)} className="btn btn-ghost-light btn-lg hero-more">
+                            {s.moreLabel}
+                          </a>
+                        )}
                       </div>
                     </>
                   ) : (
@@ -255,7 +260,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           </div>
         </div>
 
-        {/* Slide bar: one thin line per slide in its range colour */}
+        {/* Slide bar: one thin line per slide */}
         <div className="container hero-foot">
           <div className="hero-nav">
             <div className="hero-progress" role="group" aria-label="Choose a slide" onKeyDown={onTabKeyDown}>
@@ -343,10 +348,9 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           </div>
 
           <div className="range-grid">
-            {categories.map((cat, i) => (
-              <a key={cat.id} href={href('/products/' + cat.id)} className="range-card" data-range={cat.id}>
+            {categories.map((cat) => (
+              <a key={cat.id} href={href('/products/' + cat.id)} className="range-card">
                 <span className="range-media">
-                  <span className="range-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   {cat.cover && <img src={productImage(cat.cover, 'thumb')} alt={`HART ${cat.shortName} in stainless steel`} loading="lazy" decoding="async" width="450" height="311" onError={onImageError(cat.cover)} />}
                 </span>
                 <span className="range-body">
@@ -381,9 +385,12 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           <div className="application-grid">
             {APPLICATIONS.map((app) => (
               <a key={app.title} href={href('/products/' + app.categoryId)} className="application-card">
-                <img src={asset(app.image)} srcSet={photoSrcSet(app.image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={`${app.title} – HART stainless steel hardware`} loading="lazy" decoding="async" width="972" height="462" />
+                <img src={asset(app.image)} srcSet={photoSrcSet(app.image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={`HART ${app.title} for ${app.use.toLowerCase()}`} loading="lazy" decoding="async" width="972" height="462" />
                 <span className="application-label">
-                  {app.title}
+                  <span className="application-text">
+                    <span className="application-name">{app.title}</span>
+                    <span className="application-use">{app.use}</span>
+                  </span>
                   <ArrowRight size={16} />
                 </span>
               </a>

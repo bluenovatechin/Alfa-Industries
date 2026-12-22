@@ -119,49 +119,41 @@ export const INDUSTRIES = [
   'Architects, interior designers & builders'
 ];
 
+// Cards use the catalogue's range names; `use` says where each range goes
 export const APPLICATIONS = [
-  { title: 'Structural glazing & facades', image: 'assets/images/banner-spider.webp', categoryId: 'spider-fittings' },
-  { title: 'Glass canopies', image: 'assets/images/slider002.jpg', categoryId: 'canopy-fittings' },
-  { title: 'Frameless glass entrances', image: 'assets/images/banner-pull.webp', categoryId: 'glass-door-handles' },
-  { title: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', categoryId: 'glass-door-sliding-folding-system' },
-  { title: 'Timber & interior doors', image: 'assets/images/banner-mortise.webp', categoryId: 'mortise-handles' },
-  { title: 'Balustrades & partitions', image: 'assets/images/slider010.jpg', categoryId: 'glass-connectors' }
+  { title: 'Mortise Handles', use: 'Timber & interior doors', image: 'assets/images/banner-mortise.webp', categoryId: 'mortise-handles' },
+  { title: 'Glass Door Handles', use: 'Frameless glass entrances', image: 'assets/images/banner-pull.webp', categoryId: 'glass-door-handles' },
+  { title: 'Spider Fittings', use: 'Structural glazing & facades', image: 'assets/images/banner-spider.webp', categoryId: 'spider-fittings' },
+  { title: 'Canopy Fittings', use: 'Glass canopies over entrances', image: 'assets/images/slider002.jpg', categoryId: 'canopy-fittings' },
+  { title: 'Patch Fittings', use: 'Frameless glass doors & pivots', image: 'assets/images/hero-patch.webp', categoryId: 'patch-fittings' },
+  { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', categoryId: 'glass-door-sliding-folding-system' }
 ];
 
 export const HERO_IMAGES = [
-  {
-    src: 'assets/images/hero-spider.webp',
-    width: 1020,
-    height: 620,
-    intro: true,
-    tab: 'HART',
-    kicker: 'HART by Alfa Hardware Industries · Rajkot',
-    title: 'Stainless steel hardware for glass facades, doors and interiors.',
-    lead: 'We design and manufacture {count} architectural fittings in AISI 316 and 304 stainless steel, all made in-house to ISO 9001:2008 quality standards.',
-    ctaLabel: 'Explore products',
-    ctaHref: '/products'
-  },
   {
     src: 'assets/images/factory.webp',
     width: 2048,
     height: 768,
     brand: true,
+    intro: true,
     tab: 'Our plant',
-    kicker: 'Our plant · Daliya, Rajkot',
-    title: 'Made under one roof, from raw stock to finished fitting.',
-    lead: 'VMC and CNC machining, hydraulic pressing, TIG welding and mirror buffing in our own plant.',
-    ctaLabel: 'See our infrastructure',
-    ctaHref: '/company'
+    kicker: 'HART by Alfa Hardware Industries · Rajkot',
+    title: 'Stainless steel hardware for glass facades, doors and interiors.',
+    lead: 'We design and manufacture {count} architectural fittings in AISI 316 and 304 stainless steel, all made in our own plant to ISO 9001:2008 quality standards.',
+    ctaLabel: 'Explore products',
+    ctaHref: '/products',
+    moreLabel: 'See our plant',
+    moreHref: '/company'
   },
   {
-    src: 'assets/images/hero-patch.webp',
-    width: 1280,
-    height: 720,
-    categoryId: 'patch-fittings',
-    tab: 'Patch Fittings',
-    kicker: 'Patch Fittings',
-    title: 'Patch fittings and locks for frameless glass doors.',
-    lead: 'Top, bottom and over-panel patches, pivots and patch locks.'
+    src: 'assets/images/hero-mortise.webp',
+    width: 1030,
+    height: 640,
+    categoryId: 'mortise-handles',
+    tab: 'Mortise Handles',
+    kicker: 'Mortise Handles',
+    title: 'Mortise handles, locks and cylinders.',
+    lead: 'Lever handles on rose and plate in satin and glossy finishes, with matching locks.'
   },
   {
     src: 'assets/images/hero-pull.webp',
@@ -174,14 +166,14 @@ export const HERO_IMAGES = [
     lead: 'H, D, S and C-type handles in round and square profiles, including timber-inlay designs.'
   },
   {
-    src: 'assets/images/hero-sliding.webp',
-    width: 1280,
-    height: 720,
-    categoryId: 'glass-door-sliding-folding-system',
-    tab: 'Sliding Systems',
-    kicker: 'Sliding & Folding Systems',
-    title: 'Sliding and folding systems for glass doors.',
-    lead: 'Rollers, top tracks, hinges, stoppers and floor guides for 10 to 12 mm glass.'
+    src: 'assets/images/hero-spider.webp',
+    width: 1020,
+    height: 620,
+    categoryId: 'spider-fittings',
+    tab: 'Spider Fittings',
+    kicker: 'Spider Fittings',
+    title: 'Spider fittings for point-fixed glass facades.',
+    lead: '1, 2, 3 and 4-way spiders, routels, fin and splice plates for structural glass facades and curtain walls.'
   },
   {
     src: 'assets/images/hero-canopy.webp',
@@ -194,6 +186,26 @@ export const HERO_IMAGES = [
     lead: 'Wall brackets with rod and cable connectors for canopies over entrances.'
   },
   {
+    src: 'assets/images/hero-patch.webp',
+    width: 1280,
+    height: 720,
+    categoryId: 'patch-fittings',
+    tab: 'Patch Fittings',
+    kicker: 'Patch Fittings',
+    title: 'Patch fittings and locks for frameless glass doors.',
+    lead: 'Top, bottom and over-panel patches, pivots and patch locks.'
+  },
+  {
+    src: 'assets/images/hero-sliding.webp',
+    width: 1280,
+    height: 720,
+    categoryId: 'glass-door-sliding-folding-system',
+    tab: 'Sliding Systems',
+    kicker: 'Sliding & Folding Systems',
+    title: 'Sliding and folding systems for glass doors.',
+    lead: 'Rollers, top tracks, hinges, stoppers and floor guides for 10 to 12 mm glass.'
+  },
+  {
     src: 'assets/images/hero-connectors.webp',
     width: 1280,
     height: 720,
@@ -202,17 +214,20 @@ export const HERO_IMAGES = [
     kicker: 'Glass Connectors',
     title: 'Glass connectors, floor mounts and hinges.',
     lead: 'Cast and sheet-metal connectors for glass-to-glass and wall-to-glass joints.'
-  },
-  {
-    src: 'assets/images/hero-mortise.webp',
-    width: 1030,
-    height: 640,
-    categoryId: 'mortise-handles',
-    tab: 'Mortise Handles',
-    kicker: 'Mortise Handles',
-    title: 'Mortise handles, locks and cylinders.',
-    lead: 'Lever handles on rose and plate in satin and glossy finishes, with matching locks.'
   }
+];
+
+// Order the client wants ranges shown across the site: main products first
+export const RANGE_ORDER = [
+  'mortise-handles',
+  'glass-door-handles',
+  'spider-fittings',
+  'canopy-fittings',
+  'patch-fittings',
+  'glass-door-sliding-folding-system',
+  'glass-connectors',
+  'shower-glass-fittings',
+  'floor-spring-and-door-closer'
 ];
 
 export const FEATURED_CODES = ['ASF-01', 'APF-08', 'AFS-01', 'AGSF-R-1', 'APH-02', 'AMH-01-P', 'AGC-03', 'ACF-01'];
@@ -570,17 +585,23 @@ export function shortMaterial(product) {
 
 export const categoryName = (id) => CATEGORY_META[id]?.short || AlfaHardwareAPI.getCategory(id)?.name || id;
 
+// Position of a range in RANGE_ORDER; ranges not listed go last
+const rangeRank = (id) => (RANGE_ORDER.indexOf(id) + 1) || 99;
+
 export function getCategories() {
-  return AlfaHardwareAPI.getCategories().map((c) => ({
-    ...c,
-    shortName: CATEGORY_META[c.id]?.short || c.name,
-    description: CATEGORY_META[c.id]?.description || '',
-    cover: c.products[0]
-  }));
+  return AlfaHardwareAPI.getCategories()
+    .map((c) => ({
+      ...c,
+      shortName: CATEGORY_META[c.id]?.short || c.name,
+      description: CATEGORY_META[c.id]?.description || '',
+      cover: c.products[0]
+    }))
+    .sort((a, b) => rangeRank(a.id) - rangeRank(b.id));
 }
 
+// Products follow the range order; within a range they keep catalogue order
 export function getProducts() {
-  return AlfaHardwareAPI.getAllProducts();
+  return [...AlfaHardwareAPI.getAllProducts()].sort((a, b) => rangeRank(a.categoryId) - rangeRank(b.categoryId));
 }
 
 // Accepts an item code ("ASF-01", "Top Pivot Set") or its URL slug ("top-pivot-set")
