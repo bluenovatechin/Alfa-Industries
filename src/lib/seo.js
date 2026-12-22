@@ -10,7 +10,7 @@ import {
   productSeoImagePath, productAlt, productDescription, categoryName
 } from '../data/catalog';
 
-const DEFAULT_IMAGE = 'assets/images/share.jpg';
+const DEFAULT_IMAGE = 'assets/images/share-hart-alfa.jpg';
 const SHARE_ALT = 'Alfa Hardware Industries, makers of HART architectural hardware, Rajkot';
 
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
