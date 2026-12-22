@@ -80,3 +80,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </ErrorBoundary>
   </React.StrictMode>
 );
+
+// The site is on screen: fade out the loading screen from index.html
+requestAnimationFrame(() => {
+  const boot = document.getElementById('boot');
+  if (!boot) return;
+  boot.classList.add('boot-done');
+  setTimeout(() => boot.remove(), 600);
+});

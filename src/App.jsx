@@ -14,6 +14,7 @@ import NotFoundPage from './pages/NotFoundPage';
 
 import { useRoute, href, navigate, BASE_PATH } from './lib/router';
 import { routeSeo, jsonLdText } from './lib/seo';
+import { useMotion } from './lib/motion';
 import { getProduct, productPath } from './data/catalog';
 
 const STORAGE_KEY = 'alfa-enquiry-v1';
@@ -50,6 +51,7 @@ export default function App() {
   // show the lower part of the page first. Opening or closing a product keeps the
   // same range page behind it, so the visitor's place in the list is left alone.
   const pageKey = route.segments.slice(0, 2).join('/');
+  useMotion(pageKey);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pageKey]);
@@ -243,6 +245,9 @@ export default function App() {
         enquiryCount={enquiry.length}
         onOpenQuote={() => setIsQuoteDrawerOpen(true)}
       />
+
+      {/* A thin red line runs across the top on every page change */}
+      <div key={pageKey} className="route-bar" aria-hidden="true" />
 
       <main id="main" tabIndex={-1} className="main">
         {content}

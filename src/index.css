@@ -8570,3 +8570,67 @@ input {
     margin-top: 22px;
   }
 }
+
+/* =====================================================================
+   Motion: page-change line, blocks rising into view, photos loading
+   ===================================================================== */
+
+/* A thin HART-red line sweeps across the top on every page change */
+.route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  width: 100%;
+  height: 3px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  animation: routeBar 800ms var(--ease) forwards;
+}
+
+@keyframes routeBar {
+  0% { transform: scaleX(0); opacity: 1; }
+  65% { transform: scaleX(0.82); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* Blocks and cards rise gently the first time they come into view.
+   Only applied once the page script runs (html.motion). */
+html.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+html.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 650ms var(--ease) var(--reveal-delay, 0ms),
+    transform 800ms var(--ease) var(--reveal-delay, 0ms);
+}
+
+/* Photos: a soft shimmer holds the space until the image arrives, then it fades in */
+img.img-wait {
+  background: linear-gradient(100deg, var(--bg-tint) 30%, #fff 50%, var(--bg-tint) 70%);
+  background-size: 300% 100%;
+  animation: imgShimmer 1.4s linear infinite;
+}
+
+img.img-in {
+  animation: imgIn 500ms var(--ease);
+}
+
+@keyframes imgShimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes imgIn {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-bar { display: none; }
+}
