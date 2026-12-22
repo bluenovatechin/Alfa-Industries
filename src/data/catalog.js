@@ -129,13 +129,90 @@ export const APPLICATIONS = [
 ];
 
 export const HERO_IMAGES = [
-  { src: 'assets/images/hero-spider.webp', label: 'HART spider fitting on a glass facade' },
-  { src: 'assets/images/slider005.jpg', label: 'HART patch fittings and patch lock' },
-  { src: 'assets/images/hero-pull.webp', label: 'HART pull handles on a glass entrance' },
-  { src: 'assets/images/slider008.jpg', label: 'HART glass-to-glass connectors' },
-  { src: 'assets/images/hero-mortise.webp', label: 'HART mortise handle on a timber door' },
-  { src: 'assets/images/slider003.jpg', label: 'Folding glass door system' },
-  { src: 'assets/images/slider010.jpg', label: 'Point-fixed glass balustrade' }
+  {
+    src: 'assets/images/hero-spider.webp',
+    width: 1020,
+    height: 620,
+    intro: true,
+    tab: 'HART',
+    kicker: 'HART by Alfa Hardware Industries · Rajkot',
+    title: 'Stainless steel hardware for glass facades, doors and interiors.',
+    lead: 'We design and manufacture {count} architectural fittings in AISI 316 and 304 stainless steel, all made in-house to ISO 9001:2008 quality standards.',
+    ctaLabel: 'Explore products',
+    ctaHref: '/products'
+  },
+  {
+    src: 'assets/images/factory.webp',
+    width: 2048,
+    height: 768,
+    brand: true,
+    tab: 'Our plant',
+    kicker: 'Our plant · Daliya, Rajkot',
+    title: 'Made under one roof, from raw stock to finished fitting.',
+    lead: 'VMC and CNC machining, hydraulic pressing, TIG welding and mirror buffing in our own plant.',
+    ctaLabel: 'See our infrastructure',
+    ctaHref: '/company'
+  },
+  {
+    src: 'assets/images/hero-patch.webp',
+    width: 1280,
+    height: 720,
+    categoryId: 'patch-fittings',
+    tab: 'Patch Fittings',
+    kicker: 'Patch Fittings',
+    title: 'Patch fittings and locks for frameless glass doors.',
+    lead: 'Top, bottom and over-panel patches, pivots and patch locks.'
+  },
+  {
+    src: 'assets/images/hero-pull.webp',
+    width: 990,
+    height: 530,
+    categoryId: 'glass-door-handles',
+    tab: 'Pull Handles',
+    kicker: 'Glass Door Handles',
+    title: 'Pull handles for glass entrances.',
+    lead: 'H, D, S and C-type handles in round and square profiles, including timber-inlay designs.'
+  },
+  {
+    src: 'assets/images/hero-sliding.webp',
+    width: 1280,
+    height: 720,
+    categoryId: 'glass-door-sliding-folding-system',
+    tab: 'Sliding Systems',
+    kicker: 'Sliding & Folding Systems',
+    title: 'Sliding and folding systems for glass doors.',
+    lead: 'Rollers, top tracks, hinges, stoppers and floor guides for 10 to 12 mm glass.'
+  },
+  {
+    src: 'assets/images/hero-canopy.webp',
+    width: 1280,
+    height: 720,
+    categoryId: 'canopy-fittings',
+    tab: 'Canopy Fittings',
+    kicker: 'Canopy Fittings',
+    title: 'Fittings for suspended glass canopies.',
+    lead: 'Wall brackets with rod and cable connectors for canopies over entrances.'
+  },
+  {
+    src: 'assets/images/hero-connectors.webp',
+    width: 1280,
+    height: 720,
+    categoryId: 'glass-connectors',
+    tab: 'Connectors',
+    kicker: 'Glass Connectors',
+    title: 'Glass connectors, floor mounts and hinges.',
+    lead: 'Cast and sheet-metal connectors for glass-to-glass and wall-to-glass joints.'
+  },
+  {
+    src: 'assets/images/hero-mortise.webp',
+    width: 1030,
+    height: 640,
+    categoryId: 'mortise-handles',
+    tab: 'Mortise Handles',
+    kicker: 'Mortise Handles',
+    title: 'Mortise handles, locks and cylinders.',
+    lead: 'Lever handles on rose and plate in satin and glossy finishes, with matching locks.'
+  }
 ];
 
 export const FEATURED_CODES = ['ASF-01', 'APF-08', 'AFS-01', 'AGSF-R-1', 'APH-02', 'AMH-01-P', 'AGC-03', 'ACF-01'];
@@ -402,8 +479,9 @@ export const asset = (path) => (path ? `${import.meta.env.BASE_URL}${path.replac
 // Responsive WebP sources for the large photos: phones get the 640px file.
 // Slider photos come from `npm run images`; banners are cropped from the category photos,
 // and the hero versions are the same crops darkened behind the headline.
-const BANNER_WIDTHS = { spider: 1020, mortise: 1030, pull: 990 };
+const BANNER_WIDTHS = { spider: 1020, mortise: 1030, pull: 990, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280 };
 export function photoSrcSet(src) {
+  if (src === 'assets/images/factory.webp') return `${asset('assets/images/factory-1024.webp')} 1024w, ${asset(src)} 2048w`;
   const banner = src.match(/^assets\/images\/(?:banner|hero)-(\w+)\.webp$/);
   if (banner) return `${asset(src.replace('.webp', '-640.webp'))} 640w, ${asset(src)} ${BANNER_WIDTHS[banner[1]]}w`;
   if (!/^assets\/images\/slider\d+\.jpg$/.test(src)) return undefined;

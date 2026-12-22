@@ -1,9 +1,9 @@
 import React from 'react';
 import { href } from '../lib/router';
 
-export default function PageHeader({ crumbs = [], eyebrow, title, lead, aside, children }) {
+export default function PageHeader({ crumbs = [], eyebrow, title, lead, aside, range, visual, children }) {
   return (
-    <section className="page-header">
+    <section className="page-header" data-range={range}>
       <div className="container">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <span>
@@ -35,6 +35,11 @@ export default function PageHeader({ crumbs = [], eyebrow, title, lead, aside, c
           </div>
           {aside && <div className="page-header-aside">{aside}</div>}
         </div>
+        {visual && (
+          <span className="page-header-visual" aria-hidden="true">
+            <img src={visual} alt="" />
+          </span>
+        )}
       </div>
     </section>
   );

@@ -121,6 +121,8 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
   return (
     <>
       <PageHeader
+        range={category?.id}
+        visual={category?.cover ? productImage(category.cover) : undefined}
         crumbs={[{ label: 'Products', path: '/products' }, ...(category ? [{ label: category.shortName }] : [])]}
         eyebrow={category ? `${category.productCount} products` : `${TOTAL_PRODUCTS} products · ${categories.length} ranges`}
         title={category ? category.name : 'Product catalogue'}
@@ -243,6 +245,7 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
                   <a
                     key={c.id}
                     href={href('/products/' + c.id)}
+                    data-range={c.id}
                     className={`range-chip ${category?.id === c.id ? 'active' : ''}`}
                     aria-current={category?.id === c.id ? 'page' : undefined}
                   >
@@ -303,7 +306,7 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
                 <ul className="range-list">
                   {categories.map((c) => (
                     <li key={c.id}>
-                      <a href={href('/products/' + c.id)} className="range-row">
+                      <a href={href('/products/' + c.id)} className="range-row" data-range={c.id}>
                         <span className="range-row-media">
                           {c.cover && <img src={productImage(c.cover, 'thumb')} alt="" loading="lazy" onError={onImageError(c.cover)} />}
                         </span>

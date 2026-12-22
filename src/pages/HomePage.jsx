@@ -1,33 +1,37 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   ArrowRight, Search, Download, ShieldCheck, Layers, Factory, Gem,
-  ChevronLeft, ChevronRight, Pause, Play, Sparkles
+  ChevronLeft, ChevronRight, Pause, Play
 } from 'lucide-react';
 import { href, navigate } from '../lib/router';
 import {
   COPY, APPLICATIONS, HERO_IMAGES, FEATURED_CODES, PROCESS, MACHINES,
-  getCategories, getProduct, productImage, onImageError, asset, photoSrcSet, TOTAL_PRODUCTS, TOTAL_CATEGORIES, getCatalogues, BROCHURE
+  getCategories, getProduct, productImage,
+  onImageError, asset, photoSrcSet, TOTAL_PRODUCTS, TOTAL_CATEGORIES, getCatalogues, BROCHURE
 } from '../data/catalog';
 import ProductCard from '../components/ProductCard';
 import CtaBand from '../components/CtaBand';
 
-const SLIDE_MS = 6000;
+const SLIDE_MS = 6500;
 
 export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
   const categories = getCategories();
+  const categoryById = Object.fromEntries(categories.map((c) => [c.id, c]));
   const featured = FEATURED_CODES.map(getProduct).filter(Boolean);
   const catalogues = getCatalogues();
   const [query, setQuery] = useState('');
 
-  // Hero slide state synchronized across background and gallery
+  // Hero slide state synchronized across background, copy, spotlight card and tabs
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  // Only the first slide loads with the page; the rest wait until the page has finished loading
+  const [isHovered, setIsHovered] = useState(false);
+  const [liveMsg, setLiveMsg] = useState('');
+  // Only the first slide loads with the page; the rest wait until load finishes (or user selects one)
   const [slidesReady, setSlidesReady] = useState(false);
 
   useEffect(() => {
     let timer;
-    const ready = () => { timer = setTimeout(() => setSlidesReady(true), 1500); };
+    const ready = () => { timer = setTimeout(() => setSlidesReady(true), 1200); };
     if (document.readyState === 'complete') ready();
     else window.addEventListener('load', ready, { once: true });
     return () => {
@@ -36,138 +40,294 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
     };
   }, []);
 
+  const announceSlide = useCallback((idx) => {
+    const s = HERO_IMAGES[idx];
+    setLiveMsg(`Slide ${idx + 1} of ${HERO_IMAGES.length}: ${s.tab}, ${s.title}`);
+  }, []);
+
+  const goToSlide = useCallback((idx, announce = true) => {
+    const next = (idx + HERO_IMAGES.length) % HERO_IMAGES.length;
+    setSlideIndex(next);
+    if (announce) announceSlide(next);
+  }, [announceSlide]);
+
   const nextSlide = useCallback(() => {
     setSlideIndex((i) => (i + 1) % HERO_IMAGES.length);
   }, []);
 
-  const prevSlide = useCallback(() => {
-    setSlideIndex((i) => (i - 1 + HERO_IMAGES.length) % HERO_IMAGES.length);
+  const [prefersReduced, setPrefersReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    setPrefersReduced(mq.matches);
+    const onChange = (e) => setPrefersReduced(e.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
+  const autoPlaying = !isPaused && !isHovered && !prefersReduced && slidesReady;
+
   useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (isPaused || reduced || !slidesReady) return;
+    if (!autoPlaying) return;
     const t = setTimeout(nextSlide, SLIDE_MS);
     return () => clearTimeout(t);
-  }, [slideIndex, isPaused, slidesReady, nextSlide]);
+  }, [slideIndex, autoPlaying, nextSlide]);
 
   const submitSearch = (e) => {
     e.preventDefault();
     navigate('/products', { q: query.trim() });
   };
 
-  const currentHeroImg = HERO_IMAGES[slideIndex];
+  const onTabKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToSlide(slideIndex + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToSlide(slideIndex - 1);
+    }
+  };
+
+  const currentHero = HERO_IMAGES[slideIndex];
+  const count = (n) => String(n).padStart(2, '0');
+
+  // The four company facts: inside the hero on wide screens, just below it on phones and tablets
+  const facts = (className) => (
+    <ul className={className}>
+            <li>
+              <ShieldCheck size={20} className="cred-icon" />
+              <div><strong>ISO 9001:2008</strong><span>Quality standards</span></div>
+            </li>
+            <li>
+              <Gem size={20} className="cred-icon" />
+              <div><strong>AISI 316 / 304</strong><span>Corrosion-resistant stainless steel</span></div>
+            </li>
+            <li>
+              <Layers size={20} className="cred-icon" />
+              <div><strong>{TOTAL_PRODUCTS} products</strong><span>Across {TOTAL_CATEGORIES} hardware ranges</span></div>
+            </li>
+            <li>
+              <Factory size={20} className="cred-icon" />
+              <div><strong>100% in-house</strong><span>Machining to finishing under one roof</span></div>
+            </li>
+    </ul>
+  );
+
+  // Phones and portrait tablets: the photo fills whatever height the text leaves free
+  const heroRef = useRef(null);
+  useEffect(() => {
+    const hero = heroRef.current;
+    const slides = hero?.querySelector('.hero-slides');
+    if (!hero || !slides || typeof ResizeObserver === 'undefined') return;
+    const fit = () => {
+      const top = slides.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+      hero.style.setProperty('--band', `${Math.round(top + 56)}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(hero);
+    ro.observe(slides);
+    return () => ro.disconnect();
+  }, []);
+  // Small copy of a slide photo, used blurred behind the text on phones
+  const smallPhoto = (src) => (src.includes('factory') ? 'assets/images/factory-1024.webp' : src.replace('.webp', '-640.webp'));
+
+  // Swipe between slides on touch screens
+  const touchX = useRef(null);
+  const onTouchStart = (e) => { touchX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 48) goToSlide(slideIndex + (dx < 0 ? 1 : -1));
+  };
+
+  // Hold the slide while someone is using the search box or a button inside the hero
+  const onFocusIn = () => setIsHovered(true);
+  const onFocusOut = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setIsHovered(false);
+  };
 
   return (
     <>
       <section
-        className="hero"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        ref={heroRef}
+        className={`hero ${currentHero.brand ? 'hero-brand-active' : ''}`}
+        aria-roledescription="carousel"
+        aria-label="HART by Alfa Hardware Industries"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocus={onFocusIn}
+        onBlur={onFocusOut}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
       >
-        {/* Full-bleed background slideshow: stacked slides crossfade with a slow zoom */}
+        {/* Full-bleed photos: they crossfade with a slow zoom */}
         <div className="hero-bg-slider" aria-hidden="true">
-          {HERO_IMAGES.map((img, i) => (i === 0 || slidesReady) && (
-            <div key={img.src} className={`hero-bg-slide-item ${i === slideIndex ? 'active' : ''}`}>
+          {HERO_IMAGES.map((img, i) => (i === 0 || i === slideIndex || slidesReady) && (
+            <div
+              key={img.src}
+              className={`hero-bg-slide-item ${img.brand ? 'hero-brand-slide' : ''} ${i === slideIndex ? 'active' : ''}`}
+              data-range={img.categoryId}
+            >
+              {/* Phones: a soft blurred copy of the photo fills the area behind the text */}
+              <img src={asset(smallPhoto(img.src))} alt="" className="hero-bg-backdrop" loading="lazy" />
+              {img.brand && (
+                <img src={asset('assets/images/factory-1024.webp')} alt="" className="hero-brand-backdrop" loading="lazy" />
+              )}
               <img
                 src={asset(img.src)}
                 srcSet={photoSrcSet(img.src)}
                 sizes="100vw"
                 alt=""
                 className="hero-bg-full-img"
-                width="972"
-                height="462"
+                width={img.width}
+                height={img.height}
                 fetchpriority={i === 0 ? 'high' : 'low'}
               />
             </div>
           ))}
-
-          {/* Gradient overlay keeping the copy readable */}
           <div className="hero-bg-overlay" />
-          {/* Soft ambient brand glow */}
-          <div className="hero-bg-glow" />
+          {/* Small maker's mark in the photo corner; the plant photo already shows the logo */}
+          <span className={`hero-watermark ${currentHero.brand ? 'is-hidden' : ''}`}>
+            <img src={asset('assets/images/alfa-logo-on-dark.svg')} alt="" width="1980" height="632" />
+          </span>
         </div>
 
-        {/* Global Edge Navigation Arrows for Background Slider */}
-        <button
-          type="button"
-          className="hero-edge-nav hero-edge-prev"
-          onClick={prevSlide}
-          aria-label="Previous background slide"
-          title="Previous background slide"
-        >
-          <ChevronLeft size={24} />
-        </button>
-        <button
-          type="button"
-          className="hero-edge-nav hero-edge-next"
-          onClick={nextSlide}
-          aria-label="Next background slide"
-          title="Next background slide"
-        >
-          <ChevronRight size={24} />
-        </button>
+        <p className="sr-only" role="status" aria-live="polite">{liveMsg}</p>
 
-        <div className="container hero-grid">
-          {/* Left Column: Brand Copy & Actions */}
-          <div className="hero-copy">
-            <div className="eyebrow eyebrow-light hero-eyebrow-animated">
-              <span className="hero-pulse-dot" />
-              <span>HART by Alfa Hardware · Rajkot, India</span>
+        {/* All slide texts share one place, so the hero never changes height */}
+        <div className="container hero-stage">
+          <div className="hero-slides">
+            {HERO_IMAGES.map((s, i) => {
+              const active = i === slideIndex;
+              const Title = active ? 'h1' : 'p';
+              const range = s.categoryId ? categoryById[s.categoryId] : null;
+              return (
+                <div
+                  key={s.src}
+                  className={`hero-slide ${active ? 'active' : ''} ${s.intro ? 'is-intro' : ''} ${s.brand ? 'is-brand' : ''}`}
+                  data-range={s.categoryId}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} of ${HERO_IMAGES.length}: ${s.tab}`}
+                  aria-hidden={!active}
+                  inert={active ? undefined : ''}
+                >
+                  <div className="hero-kicker">
+                    <span className="hero-kicker-dot" />
+                    {s.kicker}
+                    {range && <span className="hero-kicker-count">{range.productCount} products</span>}
+                  </div>
+                  <Title className="hero-title">{s.title}</Title>
+                  <p className="hero-lead">{s.lead.replace('{count}', TOTAL_PRODUCTS)}</p>
+
+                  {s.intro ? (
+                    <>
+                      <form className="hero-search" onSubmit={submitSearch} role="search">
+                        <Search size={18} aria-hidden="true" />
+                        <label htmlFor="hero-q" className="sr-only">Search products</label>
+                        <input
+                          id="hero-q"
+                          type="search"
+                          placeholder="Search by item code or product, e.g. ASF-01, patch lock"
+                          value={query}
+                          onChange={(e) => setQuery(e.target.value)}
+                        />
+                        <button type="submit" className="btn btn-brand">Search</button>
+                      </form>
+                      <div className="hero-actions">
+                        <a href={href(s.ctaHref)} className="btn btn-light btn-lg">
+                          {s.ctaLabel} <ArrowRight size={17} />
+                        </a>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="hero-actions">
+                      <a href={href(s.ctaHref || '/products/' + s.categoryId)} className="btn btn-light btn-lg">
+                        {s.ctaLabel || `View ${range?.productCount ?? ''} ${s.tab.toLowerCase()}`} <ArrowRight size={17} />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Slide bar: one thin line per slide in its range colour */}
+        <div className="container hero-foot">
+          <div className="hero-nav">
+            <div className="hero-progress" role="group" aria-label="Choose a slide" onKeyDown={onTabKeyDown}>
+              {HERO_IMAGES.map((s, i) => {
+                const active = i === slideIndex;
+                return (
+                  <button
+                    key={s.src}
+                    type="button"
+                    className={`hero-seg ${active ? 'active' : ''} ${i < slideIndex ? 'done' : ''}`}
+                    data-range={s.categoryId}
+                    aria-current={active ? 'true' : undefined}
+                    aria-label={`Slide ${i + 1}: ${s.tab}`}
+                    title={s.tab}
+                    onClick={() => goToSlide(i)}
+                  >
+                    <span className="hero-seg-track">
+                      <span
+                        key={active && autoPlaying ? `run-${slideIndex}` : 'still'}
+                        className={`hero-seg-fill ${active && autoPlaying ? 'running' : ''}`}
+                        style={active && autoPlaying ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
+                      />
+                    </span>
+                    <span className="hero-seg-label">{s.tab}</span>
+                  </button>
+                );
+              })}
             </div>
-            <h1 className="hero-title">
-              Stainless steel hardware for glass&nbsp;facades, doors and&nbsp;interiors.
-            </h1>
-            <p className="hero-lead">
-              We design and manufacture {TOTAL_PRODUCTS} architectural fittings in AISI 316 and 304 stainless steel,
-              from spider and patch fittings to handles and floor springs. Everything is made in-house to
-              ISO 9001:2008 quality standards.
-            </p>
 
-            <form className="hero-search" onSubmit={submitSearch} role="search">
-              <Search size={18} aria-hidden="true" />
-              <label htmlFor="hero-q" className="sr-only">Search products</label>
-              <input
-                id="hero-q"
-                type="search"
-                placeholder="Search by item code or product, e.g. ASF-01, patch lock"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              <button type="submit" className="btn btn-brand">Search</button>
-            </form>
-
-            <div className="hero-actions">
-              <a href={href('/products')} className="btn btn-light btn-lg">
-                Explore products <ArrowRight size={17} />
-              </a>            </div>
+            <div className="hero-nav-side">
+              <span className="hero-count" aria-hidden="true">
+                <strong>{count(slideIndex + 1)}</strong> / {count(HERO_IMAGES.length)}
+              </span>
+              <button type="button" className="hero-ctrl" onClick={() => goToSlide(slideIndex - 1)} aria-label="Previous slide">
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                className="hero-ctrl"
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+              >
+                {isPaused ? <Play size={15} /> : <Pause size={15} />}
+              </button>
+              <button type="button" className="hero-ctrl" onClick={() => goToSlide(slideIndex + 1)} aria-label="Next slide">
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
 
-
-        </div>
-
-        {/* Credentials Strip with Translucent Glassmorphic Backdrop */}
-        <div className="container">
-          <ul className="credentials hero-credentials-glass">
-            <li>
-              <ShieldCheck size={22} className="cred-icon" />
-              <div><strong>ISO 9001:2008</strong><span>Quality standards</span></div>
-            </li>
-            <li>
-              <Gem size={22} className="cred-icon" />
-              <div><strong>AISI 316 / 304</strong><span>Corrosion-resistant stainless steel</span></div>
-            </li>
-            <li>
-              <Layers size={22} className="cred-icon" />
-              <div><strong>{TOTAL_PRODUCTS} products</strong><span>Across {TOTAL_CATEGORIES} hardware ranges</span></div>
-            </li>
-            <li>
-              <Factory size={22} className="cred-icon" />
-              <div><strong>100% in-house</strong><span>Machining to finishing under one roof</span></div>
-            </li>
-          </ul>
+          <div className="hero-facts-in">{facts('credentials hero-credentials-glass')}</div>
         </div>
       </section>
+
+      {/* Running line of facts, coloured like the brochure ranges */}
+      <div className="spec-ribbon" aria-hidden="true">
+        <div className="spec-ribbon-track">
+          {[0, 1].map((copy) => (
+            <span className="spec-ribbon-set" key={copy}>
+              {categories.map((cat) => (
+                <span className="spec-ribbon-item" data-range={cat.id} key={cat.id}>
+                  <i />{cat.shortName}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="hero-facts-strip">
+        <div className="container">{facts('credentials hero-facts')}</div>
+      </div>
 
       {/* Product ranges */}
       <section className="section">
@@ -183,9 +343,10 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           </div>
 
           <div className="range-grid">
-            {categories.map((cat) => (
-              <a key={cat.id} href={href('/products/' + cat.id)} className="range-card">
+            {categories.map((cat, i) => (
+              <a key={cat.id} href={href('/products/' + cat.id)} className="range-card" data-range={cat.id}>
                 <span className="range-media">
+                  <span className="range-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   {cat.cover && <img src={productImage(cat.cover, 'thumb')} alt={`HART ${cat.shortName} in stainless steel`} loading="lazy" decoding="async" width="450" height="311" onError={onImageError(cat.cover)} />}
                 </span>
                 <span className="range-body">

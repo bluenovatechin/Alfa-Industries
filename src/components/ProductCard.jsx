@@ -18,7 +18,7 @@ export default function ProductCard({ product, onOpen, inEnquiry, onToggleEnquir
   };
 
   return (
-    <article className="product-card" id={`product-${product.code.toLowerCase()}`}>
+    <article className="product-card" data-range={product.categoryId} id={`product-${product.code.toLowerCase()}`}>
       <a
         href={productUrl}
         className="product-card-media"
