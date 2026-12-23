@@ -8,7 +8,7 @@ import { alfaHardwareData } from '../src/data/alfaData.js';
 import { routeSeo, jsonLdText } from '../src/lib/seo.js';
 import {
   COMPANY, COPY, BROCHURE, CLOSING_MESSAGE, CATEGORY_META, FAQS, MACHINES, PROCESS, INDUSTRIES, decode,
-  productPath, productSeoImagePath, productAlt, productDescription, categoryName
+  productPath, productSeoImagePath, productAlt, productDescription, categoryName, CERTIFICATES
 } from '../src/data/catalog.js';
 import { FOLDING_SYSTEM } from '../src/data/foldingSystem.js';
 
@@ -131,8 +131,8 @@ function bodyFor(siteUrl, segments) {
     return shell(siteUrl, [], `
     <h1>HART stainless steel architectural hardware by Alfa Hardware Industries, Rajkot</h1>
     <p>${esc(COPY.about.join(' '))}</p>
-    <p>We design and manufacture ${products.length} architectural fittings in AISI 316 and 304 stainless steel across ${categories.length} ranges, made in-house in Rajkot, Gujarat, India, to ISO 9001:2008 quality standards.</p>
-    <img src="${siteUrl}/assets/images/hero-spider.webp" srcset="${siteUrl}/assets/images/hero-spider-640.webp 640w, ${siteUrl}/assets/images/hero-spider.webp 1020w" sizes="100vw" alt="HART stainless steel spider fitting on a glass facade" width="1020" height="620" />
+    <p>We design and manufacture ${products.length} architectural fittings in AISI 316 and 304 stainless steel across ${categories.length} ranges, made in-house in Rajkot, Gujarat, India, to ISO 9001:2015 quality standards.</p>
+    <img src="${siteUrl}/assets/images/hero-spider.webp" srcset="${siteUrl}/assets/images/hero-spider-640.webp 640w, ${siteUrl}/assets/images/hero-spider.webp 1920w" sizes="100vw" alt="HART stainless steel spider fitting on a glass facade" width="1920" height="1080" />
     <h2>Product ranges</h2>
     <ul>${categories.map((c) => categoryBlurb(siteUrl, c)).join('\n')}</ul>
     <h2>Industries we serve</h2>
@@ -239,7 +239,7 @@ function bodyFor(siteUrl, segments) {
 
   if (page === 'quality') {
     return shell(siteUrl, [{ name: 'Quality', path: '/quality/' }], `
-    <h1>Quality standards and testing – ISO 9001:2008 certified HART hardware</h1>
+    <h1>Quality standards and testing – ISO 9001:2015 certified HART hardware</h1>
     <p>${esc(COPY.quality)}</p>
     <h2>Testing</h2>
     <ul>
@@ -248,6 +248,8 @@ function bodyFor(siteUrl, segments) {
       <li>Tensile and load-bearing verification of spider arms and routel bolts</li>
       <li>Surface roughness (Ra &lt; 0.2µm) and neutral salt spray resistance (ASTM B117)</li>
     </ul>
+    <h2>Certificates</h2>
+    <ul>${CERTIFICATES.map((c) => `<li><a href="${siteUrl}/assets/certificates/${c.file}.pdf">${esc(c.name)} – ${esc(c.title)}</a>, issued by ${esc(c.issuer)}, certificate no. ${esc(c.number)} (${esc(c.validity)}). Covers: ${esc(c.scope)}</li>`).join('')}</ul>
     <h2>Mission</h2><p>${esc(COPY.mission)}</p>
     <h2>Methodology</h2><p>${esc(COPY.methodology)}</p>
     <h2>Vision</h2><p>${esc(COPY.vision)}</p>`);
@@ -304,10 +306,10 @@ function renderRoute(baseHtml, siteUrl, publicDir, segments) {
   html = html.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/i, `$1${esc(canonical)}$2`);
 
   if (!segments.length) {
-    // Home: start the hero photo download before CSS/JS arrive (phones get the 640px WebP)
+    // Home: start the first hero photo (the plant) downloading before CSS/JS arrive
     const base = new URL(siteUrl + '/').pathname;
     html = html.replace('</title>', `</title>
-    <link rel="preload" as="image" type="image/webp" href="${base}assets/images/hero-spider.webp" imagesrcset="${base}assets/images/hero-spider-640.webp 640w, ${base}assets/images/hero-spider.webp 1020w" imagesizes="100vw" fetchpriority="high" />`);
+    <link rel="preload" as="image" type="image/webp" href="${base}assets/images/factory.webp" imagesrcset="${base}assets/images/factory-1024.webp 1024w, ${base}assets/images/factory.webp 2048w" imagesizes="100vw" fetchpriority="high" />`);
   }
 
   const scripts = seo.jsonLd
@@ -390,7 +392,7 @@ Sitemap: ${siteUrl}/sitemap.xml
 export function llmsFullTxt(siteUrl) {
   return `# HART by Alfa Hardware Industries – complete product and plant reference
 
-> Alfa Hardware Industries (brand HART) makes AISI 316 / 304 stainless steel architectural hardware to ISO 9001:2008 quality standards.
+> Alfa Hardware Industries (brand HART) makes AISI 316 / 304 stainless steel architectural hardware to ISO 9001:2015 quality standards.
 > Office: ${COMPANY.addressLines.join(' ')}
 > Plant: ${COMPANY.plantLines.join(' ')}
 > Contacts: ${COMPANY.contacts.map((c) => `${c.name} ${c.phone}`).join(', ')} · Office ${COMPANY.phone} · ${COMPANY.salesEmail} · ${COMPANY.email}
