@@ -1,7 +1,8 @@
 import React from 'react';
-import { ShieldCheck, FlaskConical, Wrench, Handshake, Target, Compass, Eye, ArrowRight, CheckCircle2, Award, Gauge } from 'lucide-react';
+import { ShieldCheck, FlaskConical, Wrench, Handshake, Target, Compass, Eye, ArrowRight, CheckCircle2, Gauge } from 'lucide-react';
 import { href } from '../lib/router';
-import { COMPANY, COPY, asset, getProduct } from '../data/catalog';
+import { COPY, CERTIFICATES, getProduct } from '../data/catalog';
+import { CertificateWall } from '../components/Certificates';
 import PageHeader from '../components/PageHeader';
 import FaqSection from '../components/FaqSection';
 import CtaBand from '../components/CtaBand';
@@ -44,7 +45,7 @@ export default function QualityPage() {
       <PageHeader
         crumbs={[{ label: 'Quality' }]}
         eyebrow="Quality assurance"
-        title="Built to ISO 9001:2008 quality standards"
+        title="Built to ISO 9001:2015 quality standards"
         lead="Every HART product is manufactured under one roof in Rajkot, so we control the quality of each fitting from raw material verification to final dispatch."
       />
 
@@ -56,7 +57,7 @@ export default function QualityPage() {
           </div>
           <div className="iso-card">
             <ShieldCheck size={36} />
-            <div className="iso-card-title">ISO 9001:2008</div>
+            <div className="iso-card-title">ISO 9001:2015</div>
             <p>Certified quality management system covering material verification, precision machining, surface finishing, assembly, and dispatch.</p>
             {tested.length > 0 && (
               <div className="iso-card-stat">
@@ -110,25 +111,17 @@ export default function QualityPage() {
         </div>
       </section>
 
-      {/* ISO certificate: a marked blank space until COMPANY.certificateImage is set */}
+      {/* Certificates: each opens full size, with its PDF and the issuer's check page */}
       <section className="section" id="certificate">
-        <div className="container quality-intro">
-          <div className="prose">
-            <div className="eyebrow">Certificate</div>
-            <h2 className="section-title">Our ISO certificate</h2>
-            <p>All of our products are manufactured under one roof following {COMPANY.certification} quality standards.</p>
-          </div>
-          {COMPANY.certificateImage ? (
-            <a href={asset(COMPANY.certificateImage)} target="_blank" rel="noreferrer" className="certificate-frame">
-              <img src={asset(COMPANY.certificateImage)} alt="ISO certificate of Alfa Hardware Industries" loading="lazy" />
-            </a>
-          ) : (
-            <div className="certificate-frame certificate-empty">
-              <Award size={36} />
-              <strong>ISO certificate</strong>
-              <span>will be placed here</span>
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Certificates</div>
+              <h2 className="section-title">Certified by independent bodies</h2>
+              <p className="section-lead">Tap a certificate to see it full size, download the PDF, or check it with the body that issued it.</p>
             </div>
-          )}
+          </div>
+          <CertificateWall certs={CERTIFICATES} />
         </div>
       </section>
 

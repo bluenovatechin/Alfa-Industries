@@ -6801,50 +6801,6 @@ textarea {
   text-decoration: underline;
 }
 
-/* ---------- ISO certificate (Quality page) ---------- */
-
-.certificate-frame {
-  width: 100%;
-  max-width: 340px;
-  justify-self: center;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-.certificate-frame img {
-  width: 100%;
-  height: auto;
-}
-
-/* A4 portrait, the shape of a certificate */
-.certificate-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  aspect-ratio: 210 / 297;
-  padding: 24px;
-  border: 2px dashed var(--line-2);
-  background: var(--bg-tint);
-  box-shadow: none;
-  text-align: center;
-  color: var(--text-2);
-}
-
-.certificate-empty svg {
-  margin-bottom: 10px;
-  color: var(--brand);
-}
-
-.certificate-empty strong {
-  font-size: 1.1875rem;
-  color: var(--ink);
-}
-
 /* ---------- Machine and question filters on desktop ---------- */
 
 /* Same buttons as on phones and tablets */
@@ -8633,4 +8589,429 @@ img.img-in {
 
 @media (prefers-reduced-motion: reduce) {
   .route-bar { display: none; }
+}
+
+/* =====================================================================
+   Certificates: framed sheets, a full-size viewer, and a strip on range pages
+   ===================================================================== */
+
+.cert-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+/* The sheet sits on a soft grey mat, like a framed document */
+.cert-card-paper {
+  position: relative;
+  display: block;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--bg-tint);
+  overflow: hidden;
+  transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.cert-card-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 736;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 20, 25, 0.08), 0 14px 30px -14px rgba(15, 20, 25, 0.28);
+  transition: transform 320ms var(--ease);
+}
+
+.cert-card-zoom {
+  position: absolute;
+  right: 34px;
+  bottom: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.cert-card:hover .cert-card-paper,
+.cert-card:focus-visible .cert-card-paper {
+  border-color: var(--line-2);
+  box-shadow: var(--shadow-md);
+}
+
+.cert-card:hover .cert-card-paper img {
+  transform: translateY(-4px);
+}
+
+.cert-card:hover .cert-card-zoom,
+.cert-card:focus-visible .cert-card-zoom {
+  opacity: 1;
+  transform: none;
+}
+
+.cert-card:focus-visible {
+  outline: none;
+}
+
+.cert-card:focus-visible .cert-card-paper {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.cert-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.cert-card-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cert-card-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.cert-card-meta {
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+/* Full-size viewer */
+.cert-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 13, 18, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: backdropFade 220ms var(--ease);
+}
+
+.cert-viewer-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  width: min(1080px, 100%);
+  max-height: calc(100vh - 48px);
+  border-radius: var(--r-xl);
+  background: #fff;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  animation: modalScale 260ms var(--ease);
+}
+
+.cert-viewer-paper {
+  padding: 28px;
+  background: var(--bg-tint-2);
+  overflow: auto;
+}
+
+.cert-viewer-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 18px 40px -18px rgba(15, 20, 25, 0.35);
+}
+
+.cert-viewer-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 32px 32px;
+  overflow: auto;
+}
+
+.cert-viewer-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.cert-viewer-close:hover {
+  background: var(--bg-tint);
+}
+
+.cert-viewer-name {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cert-viewer-title {
+  margin-top: 4px;
+  color: var(--text-2);
+}
+
+.cert-facts {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.cert-facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.cert-facts dd {
+  margin: 3px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.cert-facts .mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.cert-viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* Range page: a slim strip under the description */
+.cert-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 18px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+
+.cert-strip:hover,
+.cert-strip:focus-visible {
+  border-color: var(--line-2);
+  box-shadow: var(--shadow);
+}
+
+.cert-strip-thumb {
+  flex: none;
+  width: 44px;
+  padding: 3px;
+  border-radius: var(--r-sm);
+  background: var(--bg-tint-2);
+}
+
+.cert-strip-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.cert-strip-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cert-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.cert-strip-label svg {
+  color: var(--brand);
+}
+
+.cert-strip-desc {
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+.cert-strip-cta {
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+@media (max-width: 1024px) {
+  .cert-wall {
+    gap: 18px;
+  }
+
+  .cert-card-paper {
+    padding: 14px;
+  }
+
+  .cert-card-zoom {
+    right: 22px;
+    bottom: 22px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .cert-wall {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 32px;
+  }
+
+  .cert-viewer {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .cert-viewer-panel {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: none;
+    border-radius: 0;
+    overflow: auto;
+  }
+
+  .cert-viewer-paper {
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .cert-viewer-info {
+    padding: 24px 20px 28px;
+    overflow: visible;
+  }
+
+  .cert-viewer-close {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    box-shadow: var(--shadow-md);
+  }
+
+  .cert-viewer-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .cert-strip-cta {
+    display: none;
+  }
+}
+
+/* Each photo keeps its product in view: --focus marks the product's spot in the photo
+   (set per slide and per card in catalog.js). Crops and the slow zoom both centre on it. */
+.hero-bg-slide-item:not(.hero-brand-slide) .hero-bg-full-img,
+.hero-bg-slide-item:not(.hero-brand-slide) .hero-bg-backdrop,
+.application-card img {
+  object-position: var(--focus, 50% 50%);
+  transform-origin: var(--focus, 50% 50%);
+}
+
+/* Wide screens: text on the left, the product photo shown whole on the right.
+   The photo's left edge fades into a dark blurred copy of itself behind the text. */
+@media (min-width: 1025px), (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .hero-bg-slide-item:not(.hero-brand-slide) .hero-bg-backdrop {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    object-fit: cover;
+    filter: blur(30px) brightness(0.38) saturate(1.2);
+    transform: none;
+  }
+
+  .hero-bg-slide-item:not(.hero-brand-slide) .hero-bg-full-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 64%;
+    height: 100%;
+    transform: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+  }
+
+  .hero-bg-slide-item.active:not(.hero-brand-slide) .hero-bg-full-img {
+    transform: scale(1.03);
+  }
+
+  /* The photo no longer sits under the text, so only a light shade is needed */
+  .hero:not(.hero-brand-active) .hero-bg-overlay {
+    background:
+      linear-gradient(0deg, rgba(8, 10, 14, 0.7) 0%, rgba(8, 10, 14, 0) 30%),
+      linear-gradient(90deg, rgba(8, 10, 14, 0.55) 0%, rgba(8, 10, 14, 0.2) 40%, rgba(8, 10, 14, 0) 60%);
+  }
+
+  .hero-slide:not(.is-intro):not(.is-brand) .hero-title {
+    max-width: 560px;
+  }
+
+  .hero-slide:not(.is-intro):not(.is-brand) .hero-lead {
+    max-width: 44ch;
+  }
 }

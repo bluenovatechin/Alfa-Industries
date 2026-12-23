@@ -6,10 +6,9 @@ import { AlfaHardwareAPI } from './alfaData';
 export const COMPANY = {
   name: 'Alfa Hardware Industries',
   brand: 'HART',
-  certification: 'ISO 9001:2008',
+  certification: 'ISO 9001:2015',
   // Certificate shown on the Quality page. Put the file in public/assets/images and set its path
   // here, e.g. 'assets/images/iso-certificate.jpg'. While empty, a marked blank space is shown.
-  certificateImage: '',
   phone: '0091 2827 253904',
   phoneHref: 'tel:+912827253904',
   email: 'info@alfahardware.com',
@@ -119,16 +118,62 @@ export const INDUSTRIES = [
   'Architects, interior designers & builders'
 ];
 
-// Cards use the catalogue's range names; `use` says where each range goes
-export const APPLICATIONS = [
-  { title: 'Mortise Handles', use: 'Timber & interior doors', image: 'assets/images/banner-mortise.webp', categoryId: 'mortise-handles' },
-  { title: 'Glass Door Handles', use: 'Frameless glass entrances', image: 'assets/images/banner-pull.webp', categoryId: 'glass-door-handles' },
-  { title: 'Spider Fittings', use: 'Structural glazing & facades', image: 'assets/images/banner-spider.webp', categoryId: 'spider-fittings' },
-  { title: 'Canopy Fittings', use: 'Glass canopies over entrances', image: 'assets/images/slider002.jpg', categoryId: 'canopy-fittings' },
-  { title: 'Patch Fittings', use: 'Frameless glass doors & pivots', image: 'assets/images/hero-patch.webp', categoryId: 'patch-fittings' },
-  { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', categoryId: 'glass-door-sliding-folding-system' }
+// Cards use the catalogue's range names; `use` says where each range goes,
+// `focus` is where the product sits in the photo so cropping keeps it in view
+// Certificates from the client (new data/Certificate), shown as images with the PDF to download.
+// `ranges` lists the range pages a certificate also appears on.
+export const CERTIFICATES = [
+  {
+    id: 'iso-9001',
+    name: 'ISO 9001:2015',
+    title: 'Quality management system',
+    issuer: 'TQS Quality Certification Service',
+    number: 'TQS/QMS/249202023-04',
+    scope: 'Manufacture and export of spider fittings, canopy fittings, mortise handles, sliding & folding systems, patch fittings, glass door handles, shower glass fittings, glass connectors, floor springs and door closers.',
+    validity: 'Issued 6 Apr 2026 · valid until 5 Apr 2029',
+    file: 'iso-9001-2015-alfa-hardware-industries',
+    verifyUrl: 'https://www.isoindia.org.in',
+    verifyLabel: 'isoindia.org.in'
+  },
+  {
+    id: 'ce',
+    name: 'CE compliance',
+    title: 'Certificate of Compliance',
+    issuer: 'Quality Veritas Certification Ltd (UK)',
+    number: '101230222',
+    scope: 'Architectural hardware products, audited for design, manufacture and final inspection under the Construction Products Directive 89/106/EEC.',
+    validity: 'Issued 22 Feb 2025 · valid until 21 Feb 2028',
+    file: 'ce-certificate-alfa-hardware-industries',
+    verifyUrl: 'https://www.qvcert.co.uk',
+    verifyLabel: 'qvcert.co.uk'
+  },
+  {
+    id: 'fire-resistance',
+    name: 'Fire resistance',
+    title: 'BS EN 1634-1:2014 + A1:2018',
+    issuer: 'Global Standard Certification (NMSAC accredited)',
+    number: 'GSC/0325/017',
+    scope: 'Fire resistance and smoke control tests for door handles (SS 304), mortise handles (SS 304), spider fittings (SS 316 and 304) and glass fittings (SS 304).',
+    validity: 'Issued 4 Mar 2025 · valid until 3 Mar 2029',
+    file: 'fire-resistance-bs-en-1634-alfa-hardware-industries',
+    verifyUrl: 'https://www.gs-cert.in/verify-clients/',
+    verifyLabel: 'gs-cert.in',
+    ranges: ['glass-door-handles', 'mortise-handles', 'spider-fittings']
+  }
 ];
 
+export const certificatesFor = (rangeId) => CERTIFICATES.filter((c) => c.ranges?.includes(rangeId));
+
+export const APPLICATIONS = [
+  { title: 'Mortise Handles', use: 'Timber & interior doors', image: 'assets/images/hero-mortise.webp', focus: '58% 48%', categoryId: 'mortise-handles' },
+  { title: 'Glass Door Handles', use: 'Frameless glass entrances', image: 'assets/images/hero-pull.webp', focus: '62% 50%', categoryId: 'glass-door-handles' },
+  { title: 'Spider Fittings', use: 'Structural glazing & facades', image: 'assets/images/hero-spider.webp', focus: '64% 46%', categoryId: 'spider-fittings' },
+  { title: 'Canopy Fittings', use: 'Glass canopies over entrances', image: 'assets/images/slider002.jpg', focus: '28% 60%', categoryId: 'canopy-fittings' },
+  { title: 'Patch Fittings', use: 'Frameless glass doors & pivots', image: 'assets/images/slider005.jpg', focus: '50% 50%', categoryId: 'patch-fittings' },
+  { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', focus: '46% 58%', categoryId: 'glass-door-sliding-folding-system' }
+];
+
+// `focus` (x% y%) marks the product in each photo; crops and the slow zoom stay centred on it
 export const HERO_IMAGES = [
   {
     src: 'assets/images/factory.webp',
@@ -139,7 +184,7 @@ export const HERO_IMAGES = [
     tab: 'Our plant',
     kicker: 'HART by Alfa Hardware Industries · Rajkot',
     title: 'Stainless steel hardware for glass facades, doors and interiors.',
-    lead: 'We design and manufacture {count} architectural fittings in AISI 316 and 304 stainless steel, all made in our own plant to ISO 9001:2008 quality standards.',
+    lead: 'We design and manufacture {count} architectural fittings in AISI 316 and 304 stainless steel, all made in our own plant to ISO 9001:2015 quality standards.',
     ctaLabel: 'Explore products',
     ctaHref: '/products',
     moreLabel: 'See our plant',
@@ -147,8 +192,9 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-mortise.webp',
-    width: 1030,
-    height: 640,
+    focus: '58% 48%',
+    width: 1920,
+    height: 1080,
     categoryId: 'mortise-handles',
     tab: 'Mortise Handles',
     kicker: 'Mortise Handles',
@@ -157,8 +203,9 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-pull.webp',
-    width: 990,
-    height: 530,
+    focus: '62% 50%',
+    width: 1920,
+    height: 1080,
     categoryId: 'glass-door-handles',
     tab: 'Pull Handles',
     kicker: 'Glass Door Handles',
@@ -167,8 +214,9 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-spider.webp',
-    width: 1020,
-    height: 620,
+    focus: '64% 46%',
+    width: 1920,
+    height: 1080,
     categoryId: 'spider-fittings',
     tab: 'Spider Fittings',
     kicker: 'Spider Fittings',
@@ -177,6 +225,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-canopy.webp',
+    focus: '68% 52%',
     width: 1280,
     height: 720,
     categoryId: 'canopy-fittings',
@@ -187,6 +236,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-patch.webp',
+    focus: '62% 70%',
     width: 1280,
     height: 720,
     categoryId: 'patch-fittings',
@@ -197,6 +247,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-sliding.webp',
+    focus: '66% 48%',
     width: 1280,
     height: 720,
     categoryId: 'glass-door-sliding-folding-system',
@@ -207,6 +258,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-connectors.webp',
+    focus: '66% 56%',
     width: 1280,
     height: 720,
     categoryId: 'glass-connectors',
@@ -245,7 +297,7 @@ export const COPY = {
   infrastructure:
     'Our plant is equipped with modern machinery including VMC, CNC, hydraulic bending machine, power press, buffing machine, cutting machine, hydraulic press, manual batch grinder, lathe, threading machine, drill, surface batch grinding and round pipe grinding machines, and TIG welding. This allows better quality and bulk production, with our entire production done in-house.',
   quality:
-    'All of our products are manufactured under one roof following ISO 9001:2008 quality standards. We use superior raw material sourced from reliable vendors, and raw materials are tested on physical and chemical parameters to ensure their quality. Modern machinery converts raw material into finished goods, and we take care at every stage so the product is at its best when the process ends. We give equal importance to production, expansion, and pre- and post-sales service.',
+    'All of our products are manufactured under one roof following ISO 9001:2015 quality standards. We use superior raw material sourced from reliable vendors, and raw materials are tested on physical and chemical parameters to ensure their quality. Modern machinery converts raw material into finished goods, and we take care at every stage so the product is at its best when the process ends. We give equal importance to production, expansion, and pre- and post-sales service.',
   mission:
     'Our mission is to provide high-quality products at reasonable rates, with the best customer service and a product guarantee. We aim to satisfy each and every customer and to dispatch as committed.',
   methodology:
@@ -415,7 +467,7 @@ export const FAQS = [
   {
     category: 'Company & Plant',
     q: 'Who is Alfa Hardware Industries and what is the HART brand?',
-    a: 'Alfa Hardware Industries is an ISO 9001:2008 certified Indian manufacturer based in Shapar (Veraval), Rajkot, Gujarat. We engineer and produce premium architectural hardware under the registered trademark brand HART, specializing in corrosion-resistant AISI 316 and AISI 304 stainless steel fittings for point-fixed glass facades, frameless glass doors, shower cubicles, sliding systems, and floor springs.'
+    a: 'Alfa Hardware Industries is an ISO 9001:2015 certified Indian manufacturer based in Shapar (Veraval), Rajkot, Gujarat. We engineer and produce premium architectural hardware under the registered trademark brand HART, specializing in corrosion-resistant AISI 316 and AISI 304 stainless steel fittings for point-fixed glass facades, frameless glass doors, shower cubicles, sliding systems, and floor springs.'
   },
   {
     category: 'Company & Plant',
@@ -440,7 +492,7 @@ export const FAQS = [
   {
     category: 'Quality & Testing',
     q: 'What certifications and endurance testing standards does HART hardware satisfy?',
-    a: 'Alfa Hardware Industries is certified under ISO 9001:2008 for quality management across all manufacturing stages. Our movement hardware—including the AFS-01 hydraulic floor spring and ADC-01 overhead door closer—is endurance tested to 5,00,000 continuous operating cycles without oil leakage or loss of damping control.'
+    a: 'Alfa Hardware Industries is certified under ISO 9001:2015 for quality management across all manufacturing stages. Our movement hardware—including the AFS-01 hydraulic floor spring and ADC-01 overhead door closer—is endurance tested to 5,00,000 continuous operating cycles without oil leakage or loss of damping control.'
   },
   {
     category: 'Customization & OEM',
@@ -464,7 +516,7 @@ export const PROCESS = [
   { title: 'Machining', text: 'VMC, CNC and lathe operations for accurate, repeatable components.' },
   { title: 'Forming & welding', text: 'Pressing, bending and TIG welding of plate and tube.' },
   { title: 'Grinding & finishing', text: 'Grinding and buffing to satin, glossy or combination finishes.' },
-  { title: 'Inspection & dispatch', text: 'Checked against ISO 9001:2008 procedures and dispatched as committed.' }
+  { title: 'Inspection & dispatch', text: 'Checked against ISO 9001:2015 procedures and dispatched as committed.' }
 ];
 
 export const MATERIAL_FILTERS = [
@@ -494,7 +546,7 @@ export const asset = (path) => (path ? `${import.meta.env.BASE_URL}${path.replac
 // Responsive WebP sources for the large photos: phones get the 640px file.
 // Slider photos come from `npm run images`; banners are cropped from the category photos,
 // and the hero versions are the same crops darkened behind the headline.
-const BANNER_WIDTHS = { spider: 1020, mortise: 1030, pull: 990, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280 };
+const BANNER_WIDTHS = { spider: 1920, mortise: 1920, pull: 1920, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280 };
 export function photoSrcSet(src) {
   if (src === 'assets/images/factory.webp') return `${asset('assets/images/factory-1024.webp')} 1024w, ${asset(src)} 2048w`;
   const banner = src.match(/^assets\/images\/(?:banner|hero)-(\w+)\.webp$/);

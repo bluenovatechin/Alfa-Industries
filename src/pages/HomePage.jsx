@@ -96,7 +96,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
     <ul className={className}>
             <li>
               <ShieldCheck size={20} className="cred-icon" />
-              <div><strong>ISO 9001:2008</strong><span>Quality standards</span></div>
+              <div><strong>ISO 9001:2015</strong><span>Quality standards</span></div>
             </li>
             <li>
               <Gem size={20} className="cred-icon" />
@@ -169,6 +169,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
               key={img.src}
               className={`hero-bg-slide-item ${img.brand ? 'hero-brand-slide' : ''} ${i === slideIndex ? 'active' : ''}`}
               data-range={img.categoryId}
+              style={img.focus ? { '--focus': img.focus } : undefined}
             >
               {/* Phones: a soft blurred copy of the photo fills the area behind the text */}
               <img src={asset(smallPhoto(img.src))} alt="" className="hero-bg-backdrop" loading="lazy" />
@@ -384,7 +385,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
 
           <div className="application-grid">
             {APPLICATIONS.map((app) => (
-              <a key={app.title} href={href('/products/' + app.categoryId)} className="application-card">
+              <a key={app.title} href={href('/products/' + app.categoryId)} className="application-card" style={{ '--focus': app.focus }}>
                 <img src={asset(app.image)} srcSet={photoSrcSet(app.image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={`HART ${app.title} for ${app.use.toLowerCase()}`} loading="lazy" decoding="async" width="972" height="462" />
                 <span className="application-label">
                   <span className="application-text">
@@ -479,7 +480,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           <div className="pillars">
             <div className="pillar">
               <h3>Quality</h3>
-              <p>Raw material from reliable vendors, tested on physical and chemical parameters, and manufactured to ISO 9001:2008 standards.</p>
+              <p>Raw material from reliable vendors, tested on physical and chemical parameters, and manufactured to ISO 9001:2015 standards.</p>
             </div>
             <div className="pillar">
               <h3>Mission</h3>

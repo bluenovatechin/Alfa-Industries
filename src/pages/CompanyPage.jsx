@@ -32,7 +32,7 @@ export default function CompanyPage() {
         crumbs={[{ label: 'Company' }]}
         eyebrow="About us"
         title="Alfa Hardware Industries, makers of HART architectural hardware"
-        lead="An ISO 9001:2008 certified Rajkot manufacturer of high-precision AISI 316 / 304 stainless steel fittings for glass facades, canopies, doors and interior systems."
+        lead="An ISO 9001:2015 certified Rajkot manufacturer of high-precision AISI 316 / 304 stainless steel fittings for glass facades, canopies, doors and interior systems."
       />
 
       <section className="section">

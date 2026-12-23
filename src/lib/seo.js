@@ -86,7 +86,7 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
 
   if (page === '') {
     const title = 'HART Stainless Steel Architectural Hardware | Alfa Hardware Industries, Rajkot';
-    const description = `Alfa Hardware Industries, Rajkot makes ${AlfaHardwareAPI.getAllProducts().length} HART architectural hardware fittings in SS 316 / 304: glass spider fittings, patch fittings, glass connectors, door handles, sliding systems and floor springs. ISO 9001:2008.`;
+    const description = `Alfa Hardware Industries, Rajkot makes ${AlfaHardwareAPI.getAllProducts().length} HART architectural hardware fittings in SS 316 / 304: glass spider fittings, patch fittings, glass connectors, door handles, sliding systems and floor springs. ISO 9001:2015.`;
     return {
       title, description, path: '/', image: DEFAULT_IMAGE,
       imageAlt: SHARE_ALT,
@@ -225,8 +225,8 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
   }
 
   if (page === 'quality' && segments.length === 1) {
-    const title = 'Quality – ISO 9001:2008 Standards | HART by Alfa Hardware Industries';
-    const description = 'HART hardware is made in-house to ISO 9001:2008 standards, from raw material tested on physical and chemical parameters. Floor spring and door closer tested to 5,00,000 cycles.';
+    const title = 'Quality – ISO 9001:2015 Standards | HART by Alfa Hardware Industries';
+    const description = 'HART hardware is made in-house to ISO 9001:2015 standards, from raw material tested on physical and chemical parameters. Floor spring and door closer tested to 5,00,000 cycles.';
     return {
       title, description, path: '/quality/', image: DEFAULT_IMAGE, imageAlt: SHARE_ALT,
       jsonLd: [webPage('WebPage', '/quality/', title, description), breadcrumbs(siteUrl, [{ name: 'Quality', path: '/quality/' }])]

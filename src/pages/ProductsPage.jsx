@@ -3,10 +3,11 @@ import { Search, LayoutGrid, List, Download, X, SlidersHorizontal, Plus, Check, 
 import { href } from '../lib/router';
 import {
   getCategories, getProducts, decode, productImage, productAlt, onImageError, shortMaterial, categoryName,
-  materialGroup, hasFinish, MATERIAL_FILTERS, FINISH_FILTERS, TOTAL_PRODUCTS, asset, CATEGORY_META
+  materialGroup, hasFinish, MATERIAL_FILTERS, FINISH_FILTERS, TOTAL_PRODUCTS, asset, CATEGORY_META, certificatesFor
 } from '../data/catalog';
 import ProductCard from '../components/ProductCard';
 import PageHeader from '../components/PageHeader';
+import { RangeCertificates } from '../components/Certificates';
 import CtaBand from '../components/CtaBand';
 import FoldingSystem from '../components/FoldingSystem';
 import { FOLDING_SYSTEM } from '../data/foldingSystem';
@@ -155,6 +156,7 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
             </details>
           </div>
         )}
+        {category && <RangeCertificates certs={certificatesFor(category.id)} rangeName={category.shortName} />}
       </PageHeader>
 
       <section className="section section-catalogue" ref={sectionRef}>

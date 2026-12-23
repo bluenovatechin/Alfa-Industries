@@ -159,7 +159,7 @@ export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, 
 
             <div className="assurance">
               <ShieldCheck size={16} />
-              Manufactured in-house to ISO 9001:2008 quality standards
+              Manufactured in-house to ISO 9001:2015 quality standards
             </div>
 
             <div className="product-modal-actions">
