@@ -8706,37 +8706,89 @@ img.img-in {
   color: var(--text-3);
 }
 
-/* Full-size viewer */
-.cert-viewer {
+/* Full-size viewer (native top-layer modal <dialog>) */
+dialog.cert-viewer {
   position: fixed;
   inset: 0;
-  z-index: 400;
+  width: min(1080px, calc(100vw - 48px));
+  height: min(860px, calc(100dvh - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-xl);
+  background: #fff;
+  color: var(--text);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.cert-viewer[open] {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(10, 13, 18, 0.72);
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cert-viewer[open] {
+    animation: modalScale 220ms var(--ease) backwards;
+  }
+
+  dialog.cert-viewer::backdrop {
+    animation: backdropFade 200ms var(--ease) backwards;
+  }
+}
+
+dialog.cert-viewer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(10, 13, 18, 0.74);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  animation: backdropFade 220ms var(--ease);
+}
+
+.cert-viewer-topbar {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.96);
+  z-index: 2;
+}
+
+.cert-viewer-topbar-label {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cert-viewer-panel {
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
-  width: min(1080px, 100%);
-  max-height: calc(100vh - 48px);
-  border-radius: var(--r-xl);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
   background: #fff;
-  box-shadow: var(--shadow-xl);
-  overflow: hidden;
-  animation: modalScale 260ms var(--ease);
 }
 
 .cert-viewer-paper {
+  min-width: 0;
+  min-height: 0;
   padding: 28px;
   background: var(--bg-tint-2);
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .cert-viewer-paper img {
@@ -8749,29 +8801,53 @@ img.img-in {
 
 .cert-viewer-info {
   position: relative;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 36px 32px 32px;
-  overflow: auto;
+  padding: 40px 32px 32px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .cert-viewer-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: #fff;
   color: var(--ink);
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
 }
 
 .cert-viewer-close:hover {
   background: var(--bg-tint);
+}
+
+@media (min-width: 768px) {
+  .cert-viewer-topbar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .cert-viewer-topbar-label {
+    display: none;
+  }
+
+  .cert-viewer-info {
+    padding-right: 68px;
+  }
 }
 
 .cert-viewer-name {
@@ -8921,16 +8997,40 @@ img.img-in {
     gap: 32px;
   }
 
-  .cert-viewer {
-    padding: 0;
-    align-items: stretch;
+  dialog.cert-viewer {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  dialog.cert-viewer[open] {
+    display: block;
+  }
+
+  dialog.cert-viewer::backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .cert-viewer-topbar {
+    position: sticky;
+    top: 0;
+    display: flex;
   }
 
   .cert-viewer-panel {
-    grid-template-columns: minmax(0, 1fr);
-    max-height: none;
-    border-radius: 0;
-    overflow: auto;
+    display: block;
+    min-height: auto;
+    overflow: visible;
   }
 
   .cert-viewer-paper {
@@ -8939,16 +9039,13 @@ img.img-in {
   }
 
   .cert-viewer-info {
-    padding: 24px 20px 28px;
+    padding: 24px 20px calc(36px + env(safe-area-inset-bottom, 0px));
     overflow: visible;
   }
 
   .cert-viewer-close {
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 1;
-    box-shadow: var(--shadow-md);
+    position: static;
+    box-shadow: none;
   }
 
   .cert-viewer-actions .btn {

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Download, ExternalLink, X, ZoomIn, ShieldCheck } from 'lucide-react';
 import { asset } from '../data/catalog';
 
@@ -7,33 +8,89 @@ const pdf = (c) => asset(`assets/certificates/${c.file}.pdf`);
 
 /** Full certificate on screen, with its details, the PDF and the issuer's check page */
 export function CertificateViewer({ cert, onClose }) {
+  const dialogRef = useRef(null);
   const closeRef = useRef(null);
+  const pressedOutsideRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!cert) return undefined;
-    const before = document.activeElement;
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-      before?.focus?.();
-    };
-  }, [cert, onClose]);
+    const dialog = dialogRef.current;
+    if (!cert || !dialog) return undefined;
 
-  if (!cert) return null;
-  return (
-    <div className="cert-viewer" role="dialog" aria-modal="true" aria-labelledby="cert-viewer-title" onClick={onClose}>
-      <div className="cert-viewer-panel" onClick={(e) => e.stopPropagation()}>
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    dialog.scrollTop = 0;
+    dialog.querySelectorAll('.cert-viewer-paper, .cert-viewer-info').forEach((el) => {
+      el.scrollTop = 0;
+    });
+    closeRef.current?.focus({ preventScroll: true });
+
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+
+    const onPointerDown = (e) => {
+      pressedOutsideRef.current = isOutside(e);
+    };
+
+    const onPointerUp = (e) => {
+      if (pressedOutsideRef.current && isOutside(e)) {
+        dialog.close();
+      }
+      pressedOutsideRef.current = false;
+    };
+
+    const onNativeClose = () => {
+      dialog.returnValue = '';
+      onCloseRef.current?.();
+    };
+
+    dialog.addEventListener('pointerdown', onPointerDown);
+    dialog.addEventListener('pointerup', onPointerUp);
+    dialog.addEventListener('close', onNativeClose);
+
+    return () => {
+      dialog.removeEventListener('pointerdown', onPointerDown);
+      dialog.removeEventListener('pointerup', onPointerUp);
+      dialog.removeEventListener('close', onNativeClose);
+      if (dialog.open) dialog.close();
+    };
+  }, [cert]);
+
+  if (!cert || typeof document === 'undefined') return null;
+
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      className="cert-viewer"
+      aria-labelledby="cert-viewer-title"
+    >
+      <div className="cert-viewer-topbar">
+        <span className="cert-viewer-topbar-label">{cert.name}</span>
+        <button
+          ref={closeRef}
+          type="button"
+          className="cert-viewer-close"
+          onClick={() => dialogRef.current?.close()}
+          aria-label="Close certificate"
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      <div className="cert-viewer-panel">
         <div className="cert-viewer-paper">
-          <img src={img(cert)} alt={`${cert.name} certificate of Alfa Hardware Industries, ${cert.number}`} width="1240" height="1754" />
+          <img
+            src={img(cert)}
+            alt={`${cert.name} certificate of Alfa Hardware Industries, ${cert.number}`}
+            width="1240"
+            height="1754"
+          />
         </div>
         <div className="cert-viewer-info">
-          <button ref={closeRef} type="button" className="cert-viewer-close" onClick={onClose} aria-label="Close certificate">
-            <X size={20} />
-          </button>
           <div className="eyebrow">Certificate</div>
           <h2 id="cert-viewer-title" className="cert-viewer-name">{cert.name}</h2>
           <p className="cert-viewer-title">{cert.title}</p>
@@ -53,7 +110,8 @@ export function CertificateViewer({ cert, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </dialog>,
+    document.body
   );
 }
 
