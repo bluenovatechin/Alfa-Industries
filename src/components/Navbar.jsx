@@ -17,7 +17,7 @@ export function BrandMark({ inverted = false }) {
   return (
     <span className={`brand ${inverted ? 'brand-inverted' : ''}`}>
       <span className="brand-logo">
-        <img src={`${import.meta.env.BASE_URL}assets/images/hart-logo.png`} alt="HART" width="170" height="73" />
+        <img src={`${import.meta.env.BASE_URL}assets/images/hart-logo.png`} alt="HART" width="170" height="73" decoding="async" />
       </span>
       <span className="brand-divider" aria-hidden="true" />
       <span className="brand-company">
@@ -26,6 +26,7 @@ export function BrandMark({ inverted = false }) {
           alt="Alfa Hardware Industries"
           width="1980"
           height="632"
+          decoding="async"
         />
       </span>
     </span>
@@ -181,7 +182,7 @@ export default function Navbar({ page, activeCategory, onOpenSearch, enquiryCoun
                   tabIndex={megaOpen ? 0 : -1}
                 >
                   <span className="mega-thumb">
-                    {cat.cover && <img src={productImage(cat.cover, 'thumb')} alt="" loading="lazy" />}
+                    {cat.cover && <img src={productImage(cat.cover, 'thumb')} alt="" width="48" height="33" loading="lazy" decoding="async" />}
                   </span>
                   <span className="mega-text">
                     <span className="mega-name">{cat.shortName}</span>
@@ -270,7 +271,7 @@ export default function Navbar({ page, activeCategory, onOpenSearch, enquiryCoun
                         aria-current={activeCategory === cat.id ? 'page' : undefined}
                       >
                         <span className="mnav-thumb">
-                          {cat.cover && <img src={productImage(cat.cover, 'thumb')} alt="" loading="lazy" />}
+                          {cat.cover && <img src={productImage(cat.cover, 'thumb')} alt="" width="48" height="33" loading="lazy" decoding="async" />}
                         </span>
                         <span className="mnav-subname">{cat.shortName}</span>
                         <span className="mnav-count">{cat.productCount}</span>

@@ -2,6 +2,16 @@
    Industrial, catalogue-led: graphite neutrals, HART red as the single accent,
    tight radii, monospace item codes, precision engineering aesthetics. */
 
+/* Metric-matched fallback while Inter Variable loads to minimize hero CLS */
+@font-face {
+  font-family: 'Inter Variable Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 :root {
   --ink: #0d1117;
   --ink-2: #161b22;
@@ -32,8 +42,8 @@
   --on-dark-3: #7d8ba1;
   --on-dark-line: rgba(255, 255, 255, 0.12);
 
-  --font-display: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter Variable', 'Inter Variable Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter Variable', 'Inter Variable Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Roboto Mono', Menlo, Consolas, monospace;
 
   --r-xs: 4px;
@@ -1998,10 +2008,10 @@ kbd {
   filter: brightness(0.97) contrast(1.04) saturate(1.05);
   transform: scale(1.02);
   transition: transform 0s linear 1700ms;
-  will-change: transform;
 }
 
 .hero-bg-slide-item.active .hero-bg-full-img {
+  will-change: transform;
   transform: scale(1.1);
   transition: transform 9s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
@@ -7647,8 +7657,7 @@ input {
 
 @keyframes heroOpen {
   from {
-    transform: scale(1.18);
-    filter: brightness(0.4) saturate(1.06);
+    transform: scale(1.12);
   }
 }
 
@@ -7920,19 +7929,21 @@ input {
 
 .hero-seg-fill {
   display: block;
-  width: 0;
+  width: 100%;
   height: 100%;
   border-radius: inherit;
   background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
 .hero-seg.done .hero-seg-fill {
-  width: 100%;
+  transform: scaleX(1);
   opacity: 0.45;
 }
 
 .hero-seg.active .hero-seg-fill {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 .hero-seg-fill.running {
@@ -7941,11 +7952,11 @@ input {
 
 @keyframes heroFill {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
 
   to {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 
@@ -8657,11 +8668,14 @@ html.motion [data-reveal].is-in {
     transform 800ms var(--ease) var(--reveal-delay, 0ms);
 }
 
-/* Photos: a soft shimmer holds the space until the image arrives, then it fades in */
+/* Photos: a soft opacity pulse holds the space until the image arrives, then it fades in */
+.route-fallback {
+  min-height: 60vh;
+}
+
 img.img-wait {
-  background: linear-gradient(100deg, var(--bg-tint) 30%, #fff 50%, var(--bg-tint) 70%);
-  background-size: 300% 100%;
-  animation: imgShimmer 1.4s linear infinite;
+  background: var(--bg-tint);
+  animation: imgShimmer 1.4s ease-in-out infinite;
 }
 
 img.img-in {
@@ -8669,12 +8683,12 @@ img.img-in {
 }
 
 @keyframes imgShimmer {
-  from {
-    background-position: 100% 0;
+  0%, 100% {
+    opacity: 1;
   }
 
-  to {
-    background-position: 0 0;
+  50% {
+    opacity: 0.55;
   }
 }
 

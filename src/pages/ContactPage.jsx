@@ -183,7 +183,7 @@ export default function ContactPage({ route, enquiryItems, onSetQty, onRemoveIte
                       {enquiryItems.map(({ product, qty }) => (
                         <li key={product.code}>
                           <button type="button" className="form-product-thumb" onClick={() => openProduct(product.code)} aria-label={`View ${product.code}`}>
-                            <img src={productImage(product, 'thumb')} alt="" onError={onImageError(product)} />
+                            <img src={productImage(product, 'thumb')} alt="" width="56" height="39" loading="lazy" decoding="async" onError={onImageError(product)} />
                           </button>
                           <span className="form-product-name">
                             <span className="code">{product.code}</span>

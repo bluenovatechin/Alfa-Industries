@@ -310,7 +310,7 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
                     <li key={c.id}>
                       <a href={href('/products/' + c.id)} className="range-row" data-range={c.id}>
                         <span className="range-row-media">
-                          {c.cover && <img src={productImage(c.cover, 'thumb')} alt="" loading="lazy" onError={onImageError(c.cover)} />}
+                          {c.cover && <img src={productImage(c.cover, 'thumb')} alt="" width="72" height="50" loading="lazy" decoding="async" onError={onImageError(c.cover)} />}
                         </span>
                         <span className="range-row-body">
                           <strong>{c.shortName}</strong>
@@ -389,7 +389,7 @@ export default function ProductsPage({ route, openProduct, isInEnquiry, toggleEn
                         <tr key={p.code}>
                           <td className="td-thumb">
                             <button className="table-thumb" onClick={() => openProduct(p.code)} aria-label={`View ${p.code}`}>
-                              <img src={productImage(p, 'thumb')} alt={productAlt(p)} loading="lazy" onError={onImageError(p)} />
+                              <img src={productImage(p, 'thumb')} alt={productAlt(p)} width="56" height="39" loading="lazy" decoding="async" onError={onImageError(p)} />
                             </button>
                           </td>
                           <td className="code">{p.code}</td>

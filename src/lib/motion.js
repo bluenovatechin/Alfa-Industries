@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useEffect } from 'react';
 
 // Grids whose items come in one by one, left to right, row by row
 const GRIDS = '.range-grid, .application-grid, .product-grid, .machine-enhanced-grid, .sector-grid, .check-grid, .credentials';
@@ -8,19 +8,53 @@ const REVEAL_MS = 1400;
  * Page motion, run on every page change:
  * - each block of a section rises into view the first time it is scrolled to,
  *   grid items with a short stagger per column;
- * - photos show a soft shimmer until they have loaded, then fade in.
- * Content is only hidden once JavaScript is running, and never for visitors
- * who ask their system for reduced motion.
+ * - photos show a soft pulse until they have loaded, then fade in.
+ * All DOM reads happen before DOM writes to avoid forced synchronous reflows.
  */
 export function useMotion(pageKey) {
-  useLayoutEffect(() => {
+  useEffect(() => {
     const root = document.getElementById('main');
     if (!root) return undefined;
     const timers = [];
 
-    // Photos: shimmer while loading, fade in when ready (hero has its own animation)
+    // 1. READ PASS: inspect image readiness and grid column counts before mutating DOM
+    const pendingImages = [];
     root.querySelectorAll('img').forEach((img) => {
-      if (img.closest('.hero') || (img.complete && img.naturalWidth)) return;
+      if (img.closest('.hero') || img.getAttribute('fetchpriority') === 'high' || (img.complete && img.naturalWidth)) return;
+      pendingImages.push(img);
+    });
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canReveal = !reduce && 'IntersectionObserver' in window;
+    const targets = new Map();
+
+    if (canReveal) {
+      const gridCols = new Map();
+      root.querySelectorAll(GRIDS).forEach((grid) => {
+        const cols = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
+        gridCols.set(grid, cols);
+      });
+
+      const addGrid = (grid) => {
+        const cols = gridCols.get(grid) || 1;
+        [...grid.children].forEach((item, i) => targets.set(item, (i % cols) * 80));
+      };
+      root.querySelectorAll('section:not(.hero) > .container, .hero-facts-strip > .container').forEach((box) => {
+        [...box.children].forEach((block) => {
+          if (block.matches(GRIDS)) addGrid(block);
+          else targets.set(block, 0);
+        });
+      });
+      root.querySelectorAll(GRIDS).forEach((grid) => {
+        if (![...grid.children].some((c) => targets.has(c))) {
+          targets.delete(grid.closest('section > .container > *'));
+          addGrid(grid);
+        }
+      });
+    }
+
+    // 2. WRITE PASS: attach loading classes and reveal attributes without triggering reflow
+    pendingImages.forEach((img) => {
       img.classList.add('img-wait');
       const done = () => {
         img.classList.remove('img-wait');
@@ -30,28 +64,8 @@ export function useMotion(pageKey) {
       timers.push(setTimeout(() => img.classList.remove('img-wait'), 10000));
     });
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return () => timers.forEach(clearTimeout);
+    if (!canReveal) return () => timers.forEach(clearTimeout);
     document.documentElement.classList.add('motion');
-
-    // What rises: every block inside a section, or each item of a grid
-    const targets = new Map();
-    const addGrid = (grid) => {
-      const cols = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
-      [...grid.children].forEach((item, i) => targets.set(item, (i % cols) * 80));
-    };
-    root.querySelectorAll('section:not(.hero) > .container, .hero-facts-strip > .container').forEach((box) => {
-      [...box.children].forEach((block) => {
-        if (block.matches(GRIDS)) addGrid(block);
-        else targets.set(block, 0);
-      });
-    });
-    root.querySelectorAll(GRIDS).forEach((grid) => {
-      if (![...grid.children].some((c) => targets.has(c))) {
-        targets.delete(grid.closest('section > .container > *'));
-        addGrid(grid);
-      }
-    });
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -60,7 +74,6 @@ export function useMotion(pageKey) {
           const el = entry.target;
           io.unobserve(el);
           el.classList.add('is-in');
-          // Hand the element back to its own styles (hover effects etc.) once it has arrived
           timers.push(setTimeout(() => {
             el.removeAttribute('data-reveal');
             el.classList.remove('is-in');

@@ -73,7 +73,7 @@ export default function QuoteDrawer({ isOpen, onClose, items, onSetQty, onRemove
                 {items.map(({ product, qty }) => (
                   <li key={product.code} className="enquiry-item">
                     <span className="enquiry-thumb">
-                      <img src={productImage(product, 'thumb')} alt="" onError={onImageError(product)} />
+                      <img src={productImage(product, 'thumb')} alt="" width="64" height="44" loading="lazy" decoding="async" onError={onImageError(product)} />
                     </span>
                     <div className="enquiry-info">
                       <span className="code">{product.code}</span>

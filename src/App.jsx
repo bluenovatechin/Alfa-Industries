@@ -1,21 +1,26 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import ProductModal from './components/ProductModal';
-import QuoteDrawer from './components/QuoteDrawer';
-import SearchModal from './components/SearchModal';
-
 import HomePage from './pages/HomePage';
-import ProductsPage from './pages/ProductsPage';
-import CompanyPage from './pages/CompanyPage';
-import QualityPage from './pages/QualityPage';
-import ContactPage from './pages/ContactPage';
-import NotFoundPage from './pages/NotFoundPage';
+
+const ProductsPage = lazy(() => import('./pages/ProductsPage'));
+const CompanyPage = lazy(() => import('./pages/CompanyPage'));
+const QualityPage = lazy(() => import('./pages/QualityPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const ProductModal = lazy(() => import('./components/ProductModal'));
+const QuoteDrawer = lazy(() => import('./components/QuoteDrawer'));
+const SearchModal = lazy(() => import('./components/SearchModal'));
 
 import { useRoute, href, navigate, BASE_PATH } from './lib/router';
 import { routeSeo, jsonLdText } from './lib/seo';
 import { useMotion } from './lib/motion';
 import { getProduct, productPath } from './data/catalog';
+
+function MotionSync({ pageKey }) {
+  useMotion(pageKey);
+  return null;
+}
 
 const STORAGE_KEY = 'alfa-enquiry-v1';
 
@@ -51,7 +56,6 @@ export default function App() {
   // show the lower part of the page first. Opening or closing a product keeps the
   // same range page behind it, so the visitor's place in the list is left alone.
   const pageKey = route.segments.slice(0, 2).join('/');
-  useMotion(pageKey);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pageKey]);
@@ -250,36 +254,51 @@ export default function App() {
       <div key={pageKey} className="route-bar" aria-hidden="true" />
 
       <main id="main" tabIndex={-1} className="main">
-        {content}
+        <Suspense fallback={<div className="route-fallback" aria-hidden="true" />}>
+          {content}
+          <MotionSync pageKey={pageKey} />
+        </Suspense>
       </main>
 
       <Footer />
 
-      <ProductModal
-        product={activeProduct}
-        onClose={closeProduct}
-        onSwitch={switchProduct}
-        isInEnquiry={activeProduct ? isInEnquiry(activeProduct.code) : false}
-        onToggleEnquiry={toggleEnquiry}
-      />
+      {activeProduct && (
+        <Suspense fallback={null}>
+          <ProductModal
+            product={activeProduct}
+            onClose={closeProduct}
+            onSwitch={switchProduct}
+            isInEnquiry={isInEnquiry(activeProduct.code)}
+            onToggleEnquiry={toggleEnquiry}
+          />
+        </Suspense>
+      )}
 
-      <QuoteDrawer
-        isOpen={isQuoteDrawerOpen}
-        onClose={() => setIsQuoteDrawerOpen(false)}
-        items={enquiryItems}
-        onSetQty={setQty}
-        onRemoveItem={removeItem}
-        onClear={clearEnquiry}
-      />
+      {isQuoteDrawerOpen && (
+        <Suspense fallback={null}>
+          <QuoteDrawer
+            isOpen={isQuoteDrawerOpen}
+            onClose={() => setIsQuoteDrawerOpen(false)}
+            items={enquiryItems}
+            onSetQty={setQty}
+            onRemoveItem={removeItem}
+            onClear={clearEnquiry}
+          />
+        </Suspense>
+      )}
 
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        onSelectProduct={(code) => {
-          setIsSearchOpen(false);
-          openProduct(code);
-        }}
-      />
+      {isSearchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            isOpen={isSearchOpen}
+            onClose={() => setIsSearchOpen(false)}
+            onSelectProduct={(code) => {
+              setIsSearchOpen(false);
+              openProduct(code);
+            }}
+          />
+        </Suspense>
+      )}
 
       <div className="toast-region" role="status" aria-live="polite">
         {toast && (

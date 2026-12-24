@@ -176,9 +176,9 @@ export const APPLICATIONS = [
   { title: 'Mortise Handles', use: 'Timber & interior doors', image: 'assets/images/hero-mortise.webp', focus: '58% 48%', categoryId: 'mortise-handles' },
   { title: 'Glass Door Handles', use: 'Frameless glass entrances', image: 'assets/images/hero-pull.webp', focus: '63% 51%', categoryId: 'glass-door-handles' },
   { title: 'Spider Fittings', use: 'Structural glazing & facades', image: 'assets/images/hero-spider.webp', focus: '65% 48%', categoryId: 'spider-fittings' },
-  { title: 'Canopy Fittings', use: 'Glass canopies over entrances', image: 'assets/images/slider002.jpg', focus: '28% 60%', categoryId: 'canopy-fittings' },
-  { title: 'Patch Fittings', use: 'Frameless glass doors & pivots', image: 'assets/images/slider005.jpg', focus: '50% 50%', categoryId: 'patch-fittings' },
-  { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', focus: '46% 58%', categoryId: 'glass-door-sliding-folding-system' },
+  { title: 'Canopy Fittings', use: 'Glass canopies over entrances', image: 'assets/images/slider002.webp', focus: '28% 60%', categoryId: 'canopy-fittings' },
+  { title: 'Patch Fittings', use: 'Frameless glass doors & pivots', image: 'assets/images/slider005.webp', focus: '50% 50%', categoryId: 'patch-fittings' },
+  { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.webp', focus: '46% 58%', categoryId: 'glass-door-sliding-folding-system' },
   { title: 'Shower Hinges', use: 'Frameless shower enclosures', image: 'assets/images/banner-shower.webp', focus: '52% 48%', categoryId: 'shower-hinges' },
   { title: 'Glass Connectors', use: 'Partitions, balustrades & joints', image: 'assets/images/hero-connectors.webp', focus: '69% 56%', categoryId: 'glass-connectors' }
 ];
@@ -569,12 +569,19 @@ export const asset = (path) => (path ? `${import.meta.env.BASE_URL}${path.replac
 // Slider photos come from `npm run images`; banners are cropped from the category photos,
 // and the hero versions are the same crops darkened behind the headline.
 const BANNER_WIDTHS = { spider: 1920, mortise: 1920, pull: 1920, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280, showerhinges: 1280, shower: 640 };
+const MID_VARIANT_HEROES = new Set(['spider', 'mortise', 'pull']);
 export function photoSrcSet(src) {
-  if (src === 'assets/images/factory.webp') return `${asset('assets/images/factory-1024.webp')} 1024w, ${asset(src)} 2048w`;
-  const banner = src.match(/^assets\/images\/(?:banner|hero)-(\w+)\.webp$/);
-  if (banner) return `${asset(src.replace('.webp', '-640.webp'))} 640w, ${asset(src)} ${BANNER_WIDTHS[banner[1]]}w`;
-  if (!/^assets\/images\/slider\d+\.jpg$/.test(src)) return undefined;
-  const base = src.replace(/\.jpg$/, '');
+  if (src === 'assets/images/factory.webp') {
+    return `${asset('assets/images/factory-640.webp')} 640w, ${asset('assets/images/factory-1024.webp')} 1024w, ${asset(src)} 2048w`;
+  }
+  const banner = src.match(/^assets\/images\/(banner|hero)-(\w+)\.webp$/);
+  if (banner) {
+    const [, kind, key] = banner;
+    const mid = kind === 'hero' && MID_VARIANT_HEROES.has(key) ? `${asset(src.replace('.webp', '-1280.webp'))} 1280w, ` : '';
+    return `${asset(src.replace('.webp', '-640.webp'))} 640w, ${mid}${asset(src)} ${BANNER_WIDTHS[key]}w`;
+  }
+  if (!/^assets\/images\/slider\d+\.(?:jpg|webp)$/.test(src)) return undefined;
+  const base = src.replace(/\.(?:jpg|webp)$/, '');
   return `${asset(base + '-640.webp')} 640w, ${asset(base + '.webp')} 972w`;
 }
 

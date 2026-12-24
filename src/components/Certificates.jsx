@@ -88,6 +88,7 @@ export function CertificateViewer({ cert, onClose }) {
             alt={`${cert.name} certificate of Alfa Hardware Industries, ${cert.number}`}
             width="1240"
             height="1754"
+            decoding="async"
           />
         </div>
         <div className="cert-viewer-info">

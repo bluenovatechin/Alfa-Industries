@@ -8,7 +8,8 @@ import { alfaHardwareData } from '../src/data/alfaData.js';
 import { routeSeo, jsonLdText } from '../src/lib/seo.js';
 import {
   COMPANY, COPY, BROCHURE, CLOSING_MESSAGE, CATEGORY_META, FAQS, MACHINES, PROCESS, INDUSTRIES, decode,
-  productPath, productSeoImagePath, productAlt, productDescription, categoryName, CERTIFICATES
+  productPath, productSeoImagePath, productAlt, productDescription, categoryName, CERTIFICATES,
+  APPLICATIONS, HERO_IMAGES
 } from '../src/data/catalog.js';
 import { FOLDING_SYSTEM } from '../src/data/foldingSystem.js';
 
@@ -27,23 +28,51 @@ export const seoImageMap = Object.fromEntries(
     .map((p) => [productSeoImagePath(p), p.images.fullLocal || p.images.thumbnailLocal])
 );
 
-function jpegSize(file) {
+function readImageSize(file) {
   try {
     const b = fs.readFileSync(file);
+    // PNG
+    if (b.length >= 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+      return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+    }
+    // WebP (VP8X, VP8L, VP8 )
+    if (b.length >= 30 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = b.toString('ascii', 12, 16);
+      if (chunk === 'VP8X') return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+      if (chunk === 'VP8L') {
+        const bits = b.readUInt32LE(21);
+        return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+      }
+      if (chunk === 'VP8 ' && b[23] === 0x9d && b[24] === 0x01 && b[25] === 0x2a) {
+        return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+      }
+    }
+    // JPEG
     let i = 2;
-    while (i < b.length) {
+    while (i + 9 < b.length) {
       if (b[i] !== 0xff) { i++; continue; }
       const m = b[i + 1];
       if (m >= 0xc0 && m <= 0xc2) return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };
+      if (m === 0xd8 || m === 0xd9 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
       i += 2 + b.readUInt16BE(i + 2);
     }
   } catch { /* unknown size */ }
   return null;
 }
 
+const sizeCache = new Map();
 const imageSize = (publicDir, assetPath) => {
+  if (!assetPath) return null;
   const source = seoImageMap[assetPath] || assetPath;
-  return jpegSize(path.join(publicDir, source));
+  const key = `${publicDir}:${source}`;
+  if (!sizeCache.has(key)) sizeCache.set(key, readImageSize(path.join(publicDir, source)));
+  return sizeCache.get(key);
+};
+
+const dimAttrs = (size, fallbackW = '', fallbackH = '') => {
+  const w = size?.width || fallbackW;
+  const h = size?.height || fallbackH;
+  return w && h ? ` width="${w}" height="${h}"` : '';
 };
 
 // --- Pre-rendered page bodies ---------------------------------------------------
@@ -58,7 +87,7 @@ function shell(siteUrl, crumbs, main) {
   return `
 <div class="seo-static" style="max-width:1100px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;line-height:1.6;color:#0a0d14">
   <header>
-    <a href="${siteUrl}/"><img src="${siteUrl}/assets/images/alfa-logo.svg" alt="Alfa Hardware Industries" width="188" height="60" /> <img src="${siteUrl}/assets/images/hart-logo.png" alt="HART, for life time steel" width="176" height="60" /></a>
+    <a href="${siteUrl}/"><img src="${siteUrl}/assets/images/alfa-logo.svg" alt="Alfa Hardware Industries" width="188" height="60" decoding="async" /> <img src="${siteUrl}/assets/images/hart-logo.png" alt="HART, for life time steel" width="170" height="73" decoding="async" /></a>
     <nav aria-label="Main">
       ${link('/', 'Home')} · ${link('/products/', 'Products')} · ${link('/company/', 'Company & Plant')} · ${link('/quality/', 'Quality')} · ${link('/contact/', 'Contact')}
     </nav>
@@ -124,7 +153,7 @@ const foldingHtml = () => `
     <h3>Calculation of glass weight</h3>
     <table>${row(['Glass thickness', 'Approx. weight per sq. ft.'], 'th')}${FOLDING_SYSTEM.glassWeights.map((r) => row(r)).join('')}</table>`;
 
-function bodyFor(siteUrl, segments) {
+function bodyFor(siteUrl, publicDir, segments) {
   const [page, catId, slug] = segments;
 
   if (!page) {
@@ -132,7 +161,7 @@ function bodyFor(siteUrl, segments) {
     <h1>HART stainless steel architectural hardware by Alfa Hardware Industries, Rajkot</h1>
     <p>${esc(COPY.about.join(' '))}</p>
     <p>We design and manufacture ${products.length} architectural fittings in AISI 316 and 304 stainless steel across ${categories.length} ranges, made in-house in Rajkot, Gujarat, India, to ISO 9001:2015 quality standards.</p>
-    <img src="${siteUrl}/assets/images/hero-spider.webp" srcset="${siteUrl}/assets/images/hero-spider-640.webp 640w, ${siteUrl}/assets/images/hero-spider.webp 1920w" sizes="100vw" alt="HART stainless steel spider fitting on a glass facade" width="1920" height="1080" />
+    <img src="${siteUrl}/assets/images/factory.webp" srcset="${siteUrl}/assets/images/factory-640.webp 640w, ${siteUrl}/assets/images/factory-1024.webp 1024w, ${siteUrl}/assets/images/factory.webp 2048w" sizes="100vw" alt="Alfa Hardware Industries manufacturing plant in Rajkot, Gujarat" width="2048" height="768" fetchpriority="high" />
     <h2>Product ranges</h2>
     <ul>${categories.map((c) => categoryBlurb(siteUrl, c)).join('\n')}</ul>
     <h2>Industries we serve</h2>
@@ -151,6 +180,8 @@ function bodyFor(siteUrl, segments) {
       const cat = categories.find((c) => c.id === product.categoryId);
       const siblings = products.filter((p) => p.categoryId === product.categoryId && p !== product);
       const specs = Object.entries(product.specifications || {});
+      const mainSize = imageSize(publicDir, productSeoImagePath(product));
+      const drawSize = product.images.drawingLocal ? imageSize(publicDir, product.images.drawingLocal) : null;
       return shell(siteUrl, [
         { name: 'Products', path: '/products/' },
         { name: categoryName(product.categoryId), path: `/products/${product.categoryId}/` },
@@ -159,10 +190,10 @@ function bodyFor(siteUrl, segments) {
     <article>
       <h1>HART ${esc(product.code)} – ${esc(decode(product.title))}</h1>
       <figure>
-        <img src="${siteUrl}/${productSeoImagePath(product)}" alt="${esc(productAlt(product))}" title="HART ${esc(product.code)} ${esc(decode(product.title))}" />
+        <img src="${siteUrl}/${productSeoImagePath(product)}" alt="${esc(productAlt(product))}" title="HART ${esc(product.code)} ${esc(decode(product.title))}"${dimAttrs(mainSize)} fetchpriority="high" />
         <figcaption>${esc(productAlt(product))} – manufactured by Alfa Hardware Industries, Rajkot, India</figcaption>
       </figure>
-      ${product.images.drawingLocal ? `<figure><img src="${siteUrl}/${product.images.drawingLocal}" alt="HART ${esc(product.code)} design drawing with dimensions" loading="lazy" /><figcaption>Design drawing, dimensions in mm</figcaption></figure>` : ''}
+      ${product.images.drawingLocal ? `<figure><img src="${siteUrl}/${product.images.drawingLocal}" alt="HART ${esc(product.code)} design drawing with dimensions"${dimAttrs(drawSize)} loading="lazy" decoding="async" /><figcaption>Design drawing, dimensions in mm</figcaption></figure>` : ''}
       <p>${esc(productDescription(product))}</p>
       <h2>Specifications</h2>
       <dl>
@@ -173,7 +204,7 @@ function bodyFor(siteUrl, segments) {
         <dt>Made in</dt><dd>Rajkot, Gujarat, India</dd>
       </dl>
       ${product.features ? `<h2>Features</h2><ul>${product.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-      ${(product.images.details || []).map((d) => `<figure><img src="${siteUrl}/${d.fullLocal}" alt="HART ${esc(product.code)}: ${esc(d.label)}" loading="lazy" /><figcaption>${esc(d.label)}</figcaption></figure>`).join('')}
+      ${(product.images.details || []).map((d) => `<figure><img src="${siteUrl}/${d.fullLocal}" alt="HART ${esc(product.code)}: ${esc(d.label)}"${dimAttrs(imageSize(publicDir, d.fullLocal))} loading="lazy" decoding="async" /><figcaption>${esc(d.label)}</figcaption></figure>`).join('')}
       ${cat?.catalogPdfLocal ? `<p><a href="${siteUrl}/${cat.catalogPdfLocal}">Download the HART ${esc(cat.name)} catalogue (PDF)</a></p>` : ''}
       <p><a href="${siteUrl}/contact/?ref=${encodeURIComponent(product.code)}">Request a quotation for ${esc(product.code)}</a></p>
     </article>
@@ -309,14 +340,21 @@ function renderRoute(baseHtml, siteUrl, publicDir, segments) {
     // Home: start the first hero photo (the plant) downloading before CSS/JS arrive
     const base = new URL(siteUrl + '/').pathname;
     html = html.replace('</title>', `</title>
-    <link rel="preload" as="image" type="image/webp" href="${base}assets/images/factory.webp" imagesrcset="${base}assets/images/factory-1024.webp 1024w, ${base}assets/images/factory.webp 2048w" imagesizes="100vw" fetchpriority="high" />`);
+    <link rel="preload" as="image" type="image/webp" href="${base}assets/images/factory.webp" imagesrcset="${base}assets/images/factory-640.webp 640w, ${base}assets/images/factory-1024.webp 1024w, ${base}assets/images/factory.webp 2048w" imagesizes="100vw" fetchpriority="high" />`);
   }
 
-  const scripts = seo.jsonLd
+  // Enrich product JSON-LD ImageObject with exact disk dimensions when not already present
+  const jsonLd = size && segments[0] === 'products' && segments[2]
+    ? seo.jsonLd.map((s) => (s['@type'] === 'Product' && s.image && !s.image.width
+      ? { ...s, image: { ...s.image, width: size.width, height: size.height } }
+      : s))
+    : seo.jsonLd;
+
+  const scripts = jsonLd
     .map((s) => `<script type="application/ld+json" data-route-ld="${esc(seo.path)}">${jsonLdText(s)}</script>`)
     .join('\n    ');
   html = html.replace('</head>', `    ${scripts}\n  </head>`);
-  html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">${bodyFor(siteUrl, segments)}</div>`);
+  html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">${bodyFor(siteUrl, publicDir, segments)}</div>`);
   return html;
 }
 
@@ -361,17 +399,31 @@ export function sitemapXml(siteUrl) {
     <lastmod>${TODAY}</lastmod>${images}
   </url>`;
 
-  const entries = [
-    url('/', `
+  const imgTag = (assetPath, title, caption) => `
     <image:image>
-      <image:loc>${esc(`${siteUrl}/assets/images/share.jpg`)}</image:loc>
-      <image:caption>Alfa Hardware Industries building, Rajkot</image:caption>
-    </image:image>`),
+      <image:loc>${esc(`${siteUrl}/${assetPath}`)}</image:loc>${title ? `\n      <image:title>${esc(title)}</image:title>` : ''}
+      <image:caption>${esc(caption)}</image:caption>
+    </image:image>`;
+
+  const homeImages = [
+    imgTag('assets/images/share-hart-alfa.jpg', 'HART by Alfa Hardware Industries', 'HART architectural hardware by Alfa Hardware Industries, Rajkot, Gujarat, India'),
+    ...HERO_IMAGES.map((h) => imgTag(h.src, `HART ${h.tab}`, `${h.title} – Alfa Hardware Industries, Rajkot`)),
+    ...APPLICATIONS
+      .filter((a) => !HERO_IMAGES.some((h) => h.src === a.image))
+      .map((a) => imgTag(a.image, `HART ${a.title}`, `HART ${a.title} for ${a.use.toLowerCase()} – Alfa Hardware Industries, Rajkot`))
+  ].join('');
+
+  const certImages = CERTIFICATES.map((c) =>
+    imgTag(`assets/certificates/${c.file}.webp`, `${c.name} – Alfa Hardware Industries`, `${c.title}, certificate no. ${c.number} issued by ${c.issuer}`)
+  ).join('');
+
+  const entries = [
+    url('/', homeImages),
     url('/products/'),
     ...categories.map((c) => url(`/products/${c.id}/`, products.filter((p) => p.categoryId === c.id).map(img).join(''))),
     ...products.map((p) => url(productPath(p), img(p))),
-    url('/company/'),
-    url('/quality/'),
+    url('/company/', imgTag('assets/images/factory.webp', 'Alfa Hardware Industries Manufacturing Plant', 'Alfa Hardware Industries in-house manufacturing plant in Daliya, Rajkot, Gujarat, India')),
+    url('/quality/', certImages),
     url('/contact/')
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>

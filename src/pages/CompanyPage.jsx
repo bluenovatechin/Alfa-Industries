@@ -46,7 +46,7 @@ export default function CompanyPage() {
           </div>
 
           <aside className="fact-card">
-            <img src={asset('assets/images/hart-logo.png')} alt="HART – for life time steel" className="fact-logo" />
+            <img src={asset('assets/images/hart-logo.png')} alt="HART – for life time steel" className="fact-logo" width="170" height="73" loading="lazy" decoding="async" />
             <dl className="fact-list">
               <div><dt>Brand</dt><dd>HART</dd></div>
               <div><dt>Certification</dt><dd>{COMPANY.certification}</dd></div>

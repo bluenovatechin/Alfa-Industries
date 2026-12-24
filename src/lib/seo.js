@@ -32,10 +32,13 @@ function breadcrumbs(siteUrl, items) {
 
 export function imageObject(siteUrl, product) {
   const path = productSeoImagePath(product);
+  const w = product.images?.fullWidth;
+  const h = product.images?.fullHeight;
   return {
     '@type': 'ImageObject',
     contentUrl: `${siteUrl}/${path}`,
     url: `${siteUrl}/${path}`,
+    ...(w && h ? { width: w, height: h } : {}),
     name: `HART ${product.code} ${decode(product.title)}`,
     caption: productAlt(product),
     creditText: 'Alfa Hardware Industries (HART)',
@@ -113,7 +116,7 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
       const description = clip(productDescription(product), 300);
       const specs = product.specifications || {};
       return {
-        title: clip(`${name}${specs.Material ? ' – ' + specs.Material.replace(/stainless steel/i, 'SS').replace(/\s*grade/i, '') : ''} | Alfa Hardware Industries`, 95),
+        title: clip(`${name}${specs.Material ? ' – ' + specs.Material.replace(/stainless steel/i, 'SS').replace(/\s*grade/i, '') : ''} | Alfa Hardware Industries`, 80),
         description: clip(description, 160),
         path,
         image: productSeoImagePath(product) || DEFAULT_IMAGE,
@@ -162,7 +165,8 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
       const meta = CATEGORY_META[cat.id] || {};
       const items = AlfaHardwareAPI.getProductsByCategory(cat.id);
       const path = `/products/${cat.id}/`;
-      const title = `${meta.seoTitle || cat.name} | HART – Alfa Hardware Industries, Rajkot`;
+      const baseTitle = `${meta.seoTitle || cat.name} | HART – Alfa Hardware Industries`;
+      const title = baseTitle.length <= 78 ? `${baseTitle}, Rajkot` : baseTitle.length <= 88 ? baseTitle : `${meta.seoTitle || cat.name} | HART`;
       const codes = items.slice(0, 6).map((p) => p.code).join(', ');
       const description = clip(`${items.length} HART ${meta.short || cat.name} (${codes}…) by Alfa Hardware Industries, Rajkot. ${meta.description || ''}`, 160);
       return {

@@ -34,7 +34,7 @@ export default function ProductGallery({ images }) {
         <div className="gallery-track" ref={trackRef} onScroll={onScroll}>
           {images.map((img, i) => (
             <div key={img.src} className="gallery-slide" aria-hidden={i !== active}>
-              <img src={img.src} alt={img.alt} onError={img.onError} className={img.fullSize ? 'is-drawing' : undefined} />
+              <img src={img.src} alt={img.alt} onError={img.onError} className={img.fullSize ? 'is-drawing' : undefined} width={img.width || 800} height={img.height || 553} decoding="async" />
             </div>
           ))}
         </div>
@@ -60,7 +60,7 @@ export default function ProductGallery({ images }) {
               aria-label={`Show ${img.label.toLowerCase()}`}
               aria-current={i === active}
             >
-              <img src={img.thumb} alt="" className={img.fullSize ? 'is-drawing' : undefined} />
+              <img src={img.thumb} alt="" className={img.fullSize ? 'is-drawing' : undefined} width="64" height="44" decoding="async" />
             </button>
           ))}
         </div>

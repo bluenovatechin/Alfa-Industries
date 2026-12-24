@@ -37,7 +37,7 @@ export default function PageHeader({ crumbs = [], eyebrow, title, lead, aside, r
         </div>
         {visual && (
           <span className="page-header-visual" aria-hidden="true">
-            <img src={visual} alt="" />
+            <img src={visual} alt="" width="450" height="311" decoding="async" />
           </span>
         )}
       </div>

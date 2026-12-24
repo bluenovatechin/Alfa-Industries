@@ -112,7 +112,7 @@ export default function SearchModal({ isOpen, onClose, onSelectProduct }) {
                             onClick={() => onSelectProduct(p.code)}
                           >
                             <span className="search-thumb">
-                              <img src={productImage(p, 'thumb')} alt="" onError={onImageError(p)} />
+                              <img src={productImage(p, 'thumb')} alt="" width="56" height="39" loading="lazy" decoding="async" onError={onImageError(p)} />
                             </span>
                             <span className="search-text">
                               <span className="code">{p.code}</span>

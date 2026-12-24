@@ -48,7 +48,8 @@ export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, 
   const gallery = [
     {
       src: productImage(product), thumb: productImage(product, 'thumb'), alt: productAlt(product),
-      label: 'Product photo', note: 'Product photo', onError: onImageError(product)
+      label: 'Product photo', note: 'Product photo', onError: onImageError(product),
+      width: product.images?.fullWidth, height: product.images?.fullHeight
     },
     ...details.map((d) => ({
       src: asset(d.fullLocal), thumb: asset(d.thumbnailLocal), alt: `HART ${product.code}: ${d.label}`,
@@ -111,7 +112,7 @@ export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, 
               />
             ) : (
               <>
-                <img src={productImage(product)} alt={productAlt(product)} title={`HART ${product.code} ${title}`} onError={onImageError(product)} />
+                <img src={productImage(product)} alt={productAlt(product)} title={`HART ${product.code} ${title}`} onError={onImageError(product)} width={product.images?.fullWidth || 800} height={product.images?.fullHeight || 553} decoding="async" />
                 <p className="media-note">
                   {product.images.fullOnline
                     ? 'Refer to the range catalogue for complete technical drawings.'
@@ -208,7 +209,7 @@ export default function ProductModal({ product, onClose, onSwitch, isInEnquiry, 
                     }}
                   >
                     <span className="related-thumb">
-                      <img src={productImage(p, 'thumb')} alt={productAlt(p)} loading="lazy" onError={onImageError(p)} width="80" height="80" />
+                      <img src={productImage(p, 'thumb')} alt={productAlt(p)} loading="lazy" decoding="async" onError={onImageError(p)} width="80" height="80" />
                     </span>
                     <span className="code">{p.code}</span>
                     <span className="related-title">{decode(p.title)}</span>

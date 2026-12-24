@@ -28,8 +28,9 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [liveMsg, setLiveMsg] = useState('');
-  // Only the first slide loads with the page; the rest wait until load finishes (or user selects one)
+  // Only the first slide loads with the page; each upcoming slide prefetches after load finishes
   const [slidesReady, setSlidesReady] = useState(false);
+  const [mountedSlides, setMountedSlides] = useState(() => new Set([0]));
 
   useEffect(() => {
     let timer;
@@ -41,6 +42,17 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
       window.removeEventListener('load', ready);
     };
   }, []);
+
+  useEffect(() => {
+    const nextIdx = (slideIndex + 1) % HERO_IMAGES.length;
+    setMountedSlides((prev) => {
+      if (prev.has(slideIndex) && (!slidesReady || prev.has(nextIdx))) return prev;
+      const next = new Set(prev);
+      next.add(slideIndex);
+      if (slidesReady) next.add(nextIdx);
+      return next;
+    });
+  }, [slideIndex, slidesReady]);
 
   const announceSlide = useCallback((idx) => {
     const s = HERO_IMAGES[idx];
@@ -166,17 +178,16 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
       >
         {/* Full-bleed photos: they crossfade with a slow zoom */}
         <div className="hero-bg-slider" aria-hidden="true">
-          {HERO_IMAGES.map((img, i) => (i === 0 || i === slideIndex || slidesReady) && (
+          {HERO_IMAGES.map((img, i) => (i === 0 || i === slideIndex || mountedSlides.has(i)) && (
             <div
               key={img.src}
               className={`hero-bg-slide-item ${img.brand ? 'hero-brand-slide' : ''} ${i === slideIndex ? 'active' : ''}`}
               data-range={img.categoryId}
               style={img.focus ? { '--focus': img.focus } : undefined}
             >
-              {/* Phones: a soft blurred copy of the photo fills the area behind the text */}
-              <img src={asset(smallPhoto(img.src))} alt="" className="hero-bg-backdrop" loading="lazy" />
-              {img.brand && (
-                <img src={asset('assets/images/factory-1024.webp')} alt="" className="hero-brand-backdrop" loading="lazy" />
+              {/* Blurred backdrop for product slides only; the plant photo already fills the frame */}
+              {!img.brand && (
+                <img src={asset(smallPhoto(img.src))} alt="" className="hero-bg-backdrop" width="640" height="360" loading="lazy" decoding="async" fetchpriority="low" />
               )}
               <img
                 src={asset(img.src)}
@@ -187,6 +198,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
                 data-focus={img.focus}
                 width={img.width}
                 height={img.height}
+                decoding={i === 0 ? 'sync' : 'async'}
                 fetchpriority={i === 0 ? 'high' : 'low'}
               />
             </div>
@@ -194,7 +206,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           <div className="hero-bg-overlay" />
           {/* Small maker's mark in the photo corner; the plant photo already shows the logo */}
           <span className={`hero-watermark ${currentHero.brand ? 'is-hidden' : ''}`}>
-            <img src={asset('assets/images/alfa-logo-on-dark.svg')} alt="" width="1980" height="632" />
+            <img src={asset('assets/images/alfa-logo-on-dark.svg')} alt="" width="1980" height="632" loading="lazy" decoding="async" />
           </span>
         </div>
 
