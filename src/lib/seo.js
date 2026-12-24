@@ -190,7 +190,7 @@ export function routeSeo(segments = [], query = {}, siteUrl = '') {
     if (segments.length > 1) return null;
     const total = AlfaHardwareAPI.getAllProducts().length;
     const title = `Architectural Hardware Catalogue – ${total} HART Products | Alfa Hardware Industries`;
-    const description = `Complete HART catalogue: ${total} stainless steel architectural hardware products in ${categories.length} ranges – spider, canopy and patch fittings, glass connectors, glass door and mortise handles, sliding systems, floor springs.`;
+    const description = `Complete HART catalogue: ${total} stainless steel architectural hardware products in ${categories.length} ranges – spider, canopy and patch fittings, shower hinges, glass connectors, glass door and mortise handles, sliding systems, floor springs.`;
     return {
       title, description, path: '/products/', image: DEFAULT_IMAGE,
       imageAlt: SHARE_ALT,

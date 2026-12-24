@@ -30,6 +30,7 @@
 7. Glass door handles (APH): H, D, S and C type pull handles, square profiles, wooden inlay
 8. Glass connectors (AGC, AGH): glass-to-glass and wall-to-glass connectors, hinges
 9. Floor spring and door closer (AFS-01, ADC-01): tested to 5,00,000 cycles
+10. Shower hinges (ASH): wall-to-glass and glass-to-glass shower door hinges in 90°, 135° and 180° configurations
 
 ## Finishes
 Satin, glossy and combi. Lock bodies in satin or black. Door closer in silver, golden, brown or black.

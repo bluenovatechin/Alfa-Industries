@@ -4,6 +4,7 @@ import {
   ChevronLeft, ChevronRight, Pause, Play
 } from 'lucide-react';
 import { href, navigate } from '../lib/router';
+import { useFocusFit } from '../lib/focusFit';
 import {
   COPY, APPLICATIONS, HERO_IMAGES, FEATURED_CODES, PROCESS, MACHINES,
   getCategories, getProduct, productImage,
@@ -16,6 +17,7 @@ const SLIDE_MS = 6500;
 
 export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
   const categories = getCategories();
+  useFocusFit();
   const categoryById = Object.fromEntries(categories.map((c) => [c.id, c]));
   const featured = FEATURED_CODES.map(getProduct).filter(Boolean);
   const catalogues = getCatalogues();
@@ -182,6 +184,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
                 sizes="100vw"
                 alt=""
                 className="hero-bg-full-img"
+                data-focus={img.focus}
                 width={img.width}
                 height={img.height}
                 fetchpriority={i === 0 ? 'high' : 'low'}
@@ -386,7 +389,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           <div className="application-grid">
             {APPLICATIONS.map((app) => (
               <a key={app.title} href={href('/products/' + app.categoryId)} className="application-card" style={{ '--focus': app.focus }}>
-                <img src={asset(app.image)} srcSet={photoSrcSet(app.image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={`HART ${app.title} for ${app.use.toLowerCase()}`} loading="lazy" decoding="async" width="972" height="462" />
+                <img src={asset(app.image)} data-focus={app.focus} srcSet={photoSrcSet(app.image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={`HART ${app.title} for ${app.use.toLowerCase()}`} loading="lazy" decoding="async" width="972" height="462" />
                 <span className="application-label">
                   <span className="application-text">
                     <span className="application-name">{app.title}</span>
@@ -499,7 +502,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
         <div className="container catalogue-strip">
           <div>
             <div className="eyebrow">Technical catalogues</div>
-            <h2 className="section-title section-title-sm">Download PDF catalogues for all {TOTAL_CATEGORIES} ranges</h2>
+            <h2 className="section-title section-title-sm">Download PDF catalogues for {catalogues.length} ranges</h2>
             <a href={asset(BROCHURE.pdfLocalPath)} target="_blank" rel="noreferrer" className="btn btn-brand catalogue-main-link">
               <Download size={16} /> Download complete brochure
             </a>

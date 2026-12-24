@@ -17,6 +17,7 @@ export const COMPANY = {
   whatsapp: '919879252904',
   // Links with an empty url are hidden until one is added
   social: [
+    { id: 'linkedin', label: 'LinkedIn', handle: 'Alfa Hardware Industries', url: 'https://www.linkedin.com/in/alfa-hardware-industries-75402132/' },
     { id: 'instagram', label: 'Instagram', handle: '@_alfa_hardware_industries', url: 'https://www.instagram.com/_alfa_hardware_industries/' },
     { id: 'facebook', label: 'Facebook', handle: 'HART by Alfa Hardware Industries', url: 'https://www.facebook.com/hart.alfahardware/' }
   ],
@@ -68,6 +69,13 @@ export const CATEGORY_META = {
     description: 'Sliding door handles, knobs, rod connectors, tracks and railing fittings for shower enclosures.',
     aka: ['shower cubicle fittings', 'shower enclosure hardware', 'shower glass handle', 'shower door knob', 'shower sliding kit', 'glass to wall rod connector', 'support bar connector', 'railing fittings'],
     uses: 'Different types of shower cubicles and shower screens.'
+  },
+  'shower-hinges': {
+    short: 'Shower Hinges',
+    seoTitle: 'Stainless Steel Shower Hinges (90°, 135° & 180°)',
+    description: 'Wall-to-glass and glass-to-glass shower door hinges in 90°, 135° and 180° configurations.',
+    aka: ['shower hinge', 'shower door hinge', 'glass shower hinge', 'wall to glass shower hinge', 'glass to glass shower hinge', '90 degree shower hinge', '135 degree shower hinge', '180 degree shower hinge', 'frameless shower enclosure hinge', 'SS shower hinge', 'bathroom glass door hinge'],
+    uses: 'Frameless glass shower enclosures and bath cubicles.'
   },
   'patch-fittings': {
     short: 'Patch Fittings',
@@ -166,8 +174,8 @@ export const certificatesFor = (rangeId) => CERTIFICATES.filter((c) => c.ranges?
 
 export const APPLICATIONS = [
   { title: 'Mortise Handles', use: 'Timber & interior doors', image: 'assets/images/hero-mortise.webp', focus: '58% 48%', categoryId: 'mortise-handles' },
-  { title: 'Glass Door Handles', use: 'Frameless glass entrances', image: 'assets/images/hero-pull.webp', focus: '62% 50%', categoryId: 'glass-door-handles' },
-  { title: 'Spider Fittings', use: 'Structural glazing & facades', image: 'assets/images/hero-spider.webp', focus: '64% 46%', categoryId: 'spider-fittings' },
+  { title: 'Glass Door Handles', use: 'Frameless glass entrances', image: 'assets/images/hero-pull.webp', focus: '63% 51%', categoryId: 'glass-door-handles' },
+  { title: 'Spider Fittings', use: 'Structural glazing & facades', image: 'assets/images/hero-spider.webp', focus: '65% 48%', categoryId: 'spider-fittings' },
   { title: 'Canopy Fittings', use: 'Glass canopies over entrances', image: 'assets/images/slider002.jpg', focus: '28% 60%', categoryId: 'canopy-fittings' },
   { title: 'Patch Fittings', use: 'Frameless glass doors & pivots', image: 'assets/images/slider005.jpg', focus: '50% 50%', categoryId: 'patch-fittings' },
   { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', focus: '46% 58%', categoryId: 'glass-door-sliding-folding-system' }
@@ -203,7 +211,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-pull.webp',
-    focus: '62% 50%',
+    focus: '63% 51%',
     width: 1920,
     height: 1080,
     categoryId: 'glass-door-handles',
@@ -214,7 +222,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-spider.webp',
-    focus: '64% 46%',
+    focus: '65% 48%',
     width: 1920,
     height: 1080,
     categoryId: 'spider-fittings',
@@ -225,7 +233,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-canopy.webp',
-    focus: '68% 52%',
+    focus: '67% 46%',
     width: 1280,
     height: 720,
     categoryId: 'canopy-fittings',
@@ -236,7 +244,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-patch.webp',
-    focus: '62% 70%',
+    focus: '57% 71%',
     width: 1280,
     height: 720,
     categoryId: 'patch-fittings',
@@ -247,7 +255,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-sliding.webp',
-    focus: '66% 48%',
+    focus: '67% 49%',
     width: 1280,
     height: 720,
     categoryId: 'glass-door-sliding-folding-system',
@@ -258,7 +266,7 @@ export const HERO_IMAGES = [
   },
   {
     src: 'assets/images/hero-connectors.webp',
-    focus: '66% 56%',
+    focus: '68% 56%',
     width: 1280,
     height: 720,
     categoryId: 'glass-connectors',
@@ -266,6 +274,17 @@ export const HERO_IMAGES = [
     kicker: 'Glass Connectors',
     title: 'Glass connectors, floor mounts and hinges.',
     lead: 'Cast and sheet-metal connectors for glass-to-glass and wall-to-glass joints.'
+  },
+  {
+    src: 'assets/images/hero-showerhinges.webp',
+    focus: '70% 51%',
+    width: 1280,
+    height: 720,
+    categoryId: 'shower-hinges',
+    tab: 'Shower Hinges',
+    kicker: 'Shower Hinges',
+    title: 'Shower hinges for frameless glass enclosures.',
+    lead: 'Wall-to-glass and glass-to-glass shower hinges in 90°, 135° and 180° configurations.'
   }
 ];
 
@@ -279,6 +298,7 @@ export const RANGE_ORDER = [
   'glass-door-sliding-folding-system',
   'glass-connectors',
   'shower-glass-fittings',
+  'shower-hinges',
   'floor-spring-and-door-closer'
 ];
 
@@ -502,12 +522,12 @@ export const FAQS = [
   {
     category: 'Search & Google Lens',
     q: 'Can I search for HART hardware and machines using Google Lens or visual search?',
-    a: 'Yes. All 216 HART products across 9 categories are indexed with high-resolution imagery, official item codes (e.g. ASF-01, APF-08, AFS-01, AGC-03), and technical specifications. Every product photo is published with its item code, name and material in the file name, alt text and structured data, so Google Lens and Google Images can match a photo of a HART fitting to its product page here.'
+    a: 'Yes. All 223 HART products across 10 categories are indexed with high-resolution imagery, official item codes (e.g. ASF-01, APF-08, AFS-01, AGC-03, ASH-01), and technical specifications. Every product photo is published with its item code, name and material in the file name, alt text and structured data, so Google Lens and Google Images can match a photo of a HART fitting to its product page here.'
   },
   {
     category: 'Orders & Enquiries',
     q: 'How can architects, contractors, and dealers get quotations or technical catalogues?',
-    a: 'You can create an enquiry directly via our online enquiry basket on this site, email your bill of quantities (BOQ) to info@alfahardware.com, or contact our sales heads Mr. Haresh Patel (+91 98792 52904) or Mr. Bhavesh Patel (+91 99255 07880). Full PDF catalogues for all 9 ranges are also available for free instant download.'
+    a: 'You can create an enquiry directly via our online enquiry basket on this site, email your bill of quantities (BOQ) to info@alfahardware.com, or contact our sales heads Mr. Haresh Patel (+91 98792 52904) or Mr. Bhavesh Patel (+91 99255 07880). PDF catalogues for our hardware ranges are also available for free instant download.'
   }
 ];
 
@@ -546,7 +566,7 @@ export const asset = (path) => (path ? `${import.meta.env.BASE_URL}${path.replac
 // Responsive WebP sources for the large photos: phones get the 640px file.
 // Slider photos come from `npm run images`; banners are cropped from the category photos,
 // and the hero versions are the same crops darkened behind the headline.
-const BANNER_WIDTHS = { spider: 1920, mortise: 1920, pull: 1920, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280 };
+const BANNER_WIDTHS = { spider: 1920, mortise: 1920, pull: 1920, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280, showerhinges: 1280 };
 export function photoSrcSet(src) {
   if (src === 'assets/images/factory.webp') return `${asset('assets/images/factory-1024.webp')} 1024w, ${asset(src)} 2048w`;
   const banner = src.match(/^assets\/images\/(?:banner|hero)-(\w+)\.webp$/);

@@ -93,6 +93,30 @@ function newProduct(code, title, note) {
   return product;
 }
 
+// Shower Hinges range (ASH-01 to ASH-07), added from new data/Shower Hinges
+const SHOWER_HINGES = [
+  { code: 'ASH-01', title: 'Wall to glass shower hinge 90° (concealed backplate)', finish: 'Satin', num: '01', thumb: '001' },
+  { code: 'ASH-02', title: 'Wall to glass shower hinge 90° (full base plate)', finish: 'Satin', num: '02', thumb: '002' },
+  { code: 'ASH-03', title: 'Wall to glass shower hinge 90° (cover plate)', finish: 'Satin / Glossy', num: '03', thumb: '003' },
+  { code: 'ASH-04', title: 'Glass to glass shower hinge 90° (gold finish)', finish: 'Brushed gold', num: '04', thumb: '004' },
+  { code: 'ASH-05', title: 'Glass to glass shower hinge 135°', finish: 'Glossy', num: '05', thumb: '005' },
+  { code: 'ASH-06', title: 'Glass to glass shower hinge 180°', finish: 'Glossy', num: '06', thumb: '006' },
+  { code: 'ASH-07', title: 'Glass to glass shower hinge 90°', finish: 'Glossy', num: '07', thumb: '007' }
+].map(({ code, title, finish, num, thumb }) => ({
+  id: `shower-hinges-${code.toLowerCase()}`,
+  categoryId: 'shower-hinges',
+  categoryName: 'Shower Hinges',
+  code,
+  title,
+  subtitles: [title],
+  specifications: { Finish: finish, Material: 'Stainless steel 304 grade' },
+  images: {
+    thumbnailLocal: `assets/shower-hinges/ash-${thumb}.jpg`,
+    fullLocal: `assets/shower-hinges/ash-${num}.jpg`,
+    fullWidth: 800
+  }
+}));
+
 export function applyCatalogueUpdates(data) {
   if (data.catalogueUpdatesApplied) return;
 
@@ -131,6 +155,20 @@ export function applyCatalogueUpdates(data) {
   };
   insertAfter('AMH-40', Object.entries(NEW_LEVERS).map(([n, detail]) => newProduct(`AMH-${n}`, `Mortise handle ${detail}`, PLATE_NOTE)));
   insertAfter('AKH-02', [newProduct('AKH-03', 'Oval key hole')]);
+
+  if (!data.categories.some((c) => c.id === 'shower-hinges')) {
+    data.categories.push({
+      id: 'shower-hinges',
+      fileName: 'shower-hinges.html',
+      name: 'Shower Hinges',
+      url: '',
+      catalogPdfLocal: '',
+      catalogPdfOnline: '',
+      productCount: SHOWER_HINGES.length,
+      products: []
+    });
+    data.products.push(...SHOWER_HINGES);
+  }
 
   for (const c of data.categories) {
     c.products = data.products.filter((p) => p.categoryId === c.id);
