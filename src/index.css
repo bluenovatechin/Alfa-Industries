@@ -2710,12 +2710,13 @@ kbd {
 
 .application-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .application-card {
   position: relative;
+  min-width: 0;
   aspect-ratio: 4 / 3;
   border-radius: var(--r-xl);
   overflow: hidden;
@@ -2748,17 +2749,19 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 56px 24px 20px;
+  gap: 10px;
+  padding: 48px 18px 16px;
   background: linear-gradient(to top, rgba(10, 12, 16, 0.92) 0%, rgba(10, 12, 16, 0.6) 60%, transparent 100%);
   color: #fff;
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
+  line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
 .application-label svg {
+  flex-shrink: 0;
   transition: transform 200ms var(--ease);
 }
 
@@ -2766,15 +2769,17 @@ kbd {
   transform: translateX(4px);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1099px) {
   .application-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 767px) {
   .application-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 
@@ -6040,7 +6045,7 @@ textarea {
 
 @media (max-width: 767px) {
   .application-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -6057,6 +6062,16 @@ textarea {
 
   .application-label svg {
     display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .application-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .application-card {
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -9143,13 +9158,34 @@ dialog.cert-viewer::backdrop {
 }
 
 /* Each photo keeps its product in view: --focus marks the product's spot in the photo
-   (set per slide and per card in catalog.js). This is the fallback; src/lib/focusFit.js
-   then computes the exact crop so the product sits in the middle of every frame. */
+   (set per slide and per card in catalog.js). Crops and the slow zoom both centre on it. */
 .hero-bg-slide-item:not(.hero-brand-slide) .hero-bg-full-img,
 .hero-bg-slide-item:not(.hero-brand-slide) .hero-bg-backdrop,
 .application-card img {
   object-position: var(--focus, 50% 50%);
   transform-origin: var(--focus, 50% 50%);
+}
+
+/* Phones and portrait tablets: shift the photo horizontally so the product (--focus-x)
+   sits dead centre in the visible band, clamped so edges never reveal a gap. */
+@media (max-width: 767px),
+(max-width: 1024px) and (max-aspect-ratio: 1/1) {
+  @supports (width: 1cqw) {
+    .hero-bg-slider {
+      container-type: inline-size;
+    }
+
+    .hero-bg-slide-item:not(.hero-brand-slide) .hero-bg-full-img {
+      left: 50%;
+      right: auto;
+      width: auto;
+      min-width: 100%;
+      max-width: none;
+      height: var(--band);
+      object-position: center var(--focus-y, 50%);
+      translate: clamp(calc(50cqw - 100%), calc(var(--focus-x, 50) * -1%), -50cqw) 0;
+    }
+  }
 }
 
 /* Wide screens: text on the left, the product photo shown whole on the right.

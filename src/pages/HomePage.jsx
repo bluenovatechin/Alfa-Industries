@@ -389,7 +389,7 @@ export default function HomePage({ openProduct, isInEnquiry, toggleEnquiry }) {
           <div className="application-grid">
             {APPLICATIONS.map((app) => (
               <a key={app.title} href={href('/products/' + app.categoryId)} className="application-card" style={{ '--focus': app.focus }}>
-                <img src={asset(app.image)} data-focus={app.focus} srcSet={photoSrcSet(app.image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={`HART ${app.title} for ${app.use.toLowerCase()}`} loading="lazy" decoding="async" width="972" height="462" />
+                <img src={asset(app.image)} data-focus={app.focus} srcSet={photoSrcSet(app.image)} sizes="(min-width: 1100px) 25vw, (min-width: 768px) 33vw, 50vw" alt={`HART ${app.title} for ${app.use.toLowerCase()}`} loading="lazy" decoding="async" width="972" height="462" />
                 <span className="application-label">
                   <span className="application-text">
                     <span className="application-name">{app.title}</span>

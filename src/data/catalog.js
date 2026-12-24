@@ -178,7 +178,9 @@ export const APPLICATIONS = [
   { title: 'Spider Fittings', use: 'Structural glazing & facades', image: 'assets/images/hero-spider.webp', focus: '65% 48%', categoryId: 'spider-fittings' },
   { title: 'Canopy Fittings', use: 'Glass canopies over entrances', image: 'assets/images/slider002.jpg', focus: '28% 60%', categoryId: 'canopy-fittings' },
   { title: 'Patch Fittings', use: 'Frameless glass doors & pivots', image: 'assets/images/slider005.jpg', focus: '50% 50%', categoryId: 'patch-fittings' },
-  { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', focus: '46% 58%', categoryId: 'glass-door-sliding-folding-system' }
+  { title: 'Sliding & Folding Systems', use: 'Sliding & folding glass doors', image: 'assets/images/slider003.jpg', focus: '46% 58%', categoryId: 'glass-door-sliding-folding-system' },
+  { title: 'Shower Hinges', use: 'Frameless shower enclosures', image: 'assets/images/banner-shower.webp', focus: '52% 48%', categoryId: 'shower-hinges' },
+  { title: 'Glass Connectors', use: 'Partitions, balustrades & joints', image: 'assets/images/hero-connectors.webp', focus: '69% 56%', categoryId: 'glass-connectors' }
 ];
 
 // `focus` (x% y%) marks the product in each photo; crops and the slow zoom stay centred on it
@@ -566,7 +568,7 @@ export const asset = (path) => (path ? `${import.meta.env.BASE_URL}${path.replac
 // Responsive WebP sources for the large photos: phones get the 640px file.
 // Slider photos come from `npm run images`; banners are cropped from the category photos,
 // and the hero versions are the same crops darkened behind the headline.
-const BANNER_WIDTHS = { spider: 1920, mortise: 1920, pull: 1920, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280, showerhinges: 1280 };
+const BANNER_WIDTHS = { spider: 1920, mortise: 1920, pull: 1920, patch: 1280, canopy: 1280, sliding: 1280, connectors: 1280, showerhinges: 1280, shower: 640 };
 export function photoSrcSet(src) {
   if (src === 'assets/images/factory.webp') return `${asset('assets/images/factory-1024.webp')} 1024w, ${asset(src)} 2048w`;
   const banner = src.match(/^assets\/images\/(?:banner|hero)-(\w+)\.webp$/);
